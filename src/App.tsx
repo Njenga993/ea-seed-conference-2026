@@ -25,6 +25,7 @@ import FAQPage from "./pages/FAQPage";
 import EbolaUpdate from "./pages/EbolaUpdate";
 import ExcursionPage from "./pages/ExcursionPage";
 import LogisticsPage from "./pages/LogisticsPage";
+import LiveStreamPage from "./pages/LiveStreamPage";
 //import PaymentSuccess from "./pages/PaymentSuccess";
 //import CheckIn from "./pages/CheckIn";
 //import AdminDashboard from "./pages/AdminDashboard";
@@ -106,6 +107,7 @@ function AppContent() {
             path="/accommodation"
             element={<Accomodation />}
           />
+          <Route path="/livestream" element={<LiveStreamPage />} />
           <Route path="/logistics" element={<LogisticsPage />} />
           <Route path="/sponsorship" element={<Sponsorship />} />
           <Route path="/register" element={<RegistrationForm />} />

@@ -1,0 +1,732 @@
+/* styles/liveStreamPage.css
+   Same design tokens as CallForSideEventsPage.css (Inter, navy + copper).
+   Every class is prefixed "yt-" and tokens are scoped to .yt-page.
+   Solid colours only. No gradients. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+.yt-page {
+  --yt-primary:        #1e4a6b;
+  --yt-primary-dark:   #0f2c3f;
+  --yt-primary-light:  #e8f0f7;
+  --yt-secondary:      #c17b3c;
+  --yt-secondary-dark: #a8672e;
+  --yt-secondary-light:#f5e6d9;
+  --yt-text-dark:      #1e293b;
+  --yt-text-medium:    #475569;
+  --yt-text-light:     #64748b;
+  --yt-border:         #e2e8f0;
+  --yt-bg-light:       #f8fafc;
+  --yt-bg-white:       #ffffff;
+  --yt-live:           #b42318;
+  --yt-shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.05);
+  --yt-shadow-lg:      0 10px 30px rgba(0, 0, 0, 0.08);
+  --yt-transition:     all 0.2s ease;
+  --yt-nav-offset:     70px; /* height of the fixed site navbar */
+
+  min-height: 100vh;
+  background: var(--yt-bg-light);
+  color: var(--yt-text-dark);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.yt-page *,
+.yt-page *::before,
+.yt-page *::after {
+  box-sizing: border-box;
+}
+
+.yt-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.yt-hero {
+  padding: 150px 0 70px;
+  background: var(--yt-primary-dark);
+}
+
+.yt-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  font-size: 0.875rem;
+}
+
+.yt-breadcrumb-link {
+  text-decoration: none;
+}
+
+.yt-breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.yt-breadcrumb-current {
+  font-weight: 600;
+}
+
+.yt-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--yt-secondary);
+  border-radius: 999px;
+  background: rgba(193, 123, 60, 0.2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.yt-hero h1 {
+  margin: 1rem 0 0.9rem;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.yt-hero-lead {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.12rem);
+  line-height: 1.7;
+}
+
+/* ── Day tabs ──────────────────────────────────────────────────────────────── */
+.yt-days {
+  position: sticky;
+  top: var(--yt-nav-offset);
+  z-index: 900;
+  background: var(--yt-bg-white);
+  border-bottom: 1px solid var(--yt-border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.yt-days-inner {
+  display: flex;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.yt-days-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.yt-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--yt-bg-white);
+  border: 2px solid var(--yt-border);
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--yt-transition);
+}
+
+.yt-tab:hover {
+  border-color: var(--yt-primary);
+}
+
+.yt-tab:focus-visible {
+  outline: 3px solid var(--yt-secondary);
+  outline-offset: 2px;
+}
+
+.yt-tab.is-active {
+  background: var(--yt-primary);
+  border-color: var(--yt-primary);
+}
+
+.yt-tab-day {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.yt-tab-date {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.yt-tab-live {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--yt-live);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Programme ─────────────────────────────────────────────────────────────── */
+.yt-schedule {
+  padding: 60px 0 40px;
+  scroll-margin-top: calc(var(--yt-nav-offset) + 60px);
+}
+
+.yt-day-head {
+  margin-bottom: 1.75rem;
+}
+
+.yt-day-head h2 {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding-bottom: 15px;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 700;
+}
+
+.yt-page .yt-day-head h2::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--yt-secondary);
+}
+
+.yt-day-head p {
+  max-width: 650px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Hall filter */
+.yt-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.yt-filters-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.yt-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--yt-bg-white);
+  border: 2px solid var(--yt-border);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--yt-transition);
+}
+
+.yt-filter:hover {
+  border-color: var(--yt-primary);
+}
+
+.yt-filter:focus-visible {
+  outline: 3px solid var(--yt-secondary);
+  outline-offset: 2px;
+}
+
+.yt-filter.is-active {
+  background: var(--yt-primary);
+  border-color: var(--yt-primary);
+}
+
+.yt-filter-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--yt-primary-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.yt-filter.is-active .yt-filter-count {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Time-slot cards (same card language as the side events cards) */
+.yt-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.yt-slot {
+  background: var(--yt-bg-white);
+  border: 1px solid var(--yt-border);
+  border-top: 3px solid var(--yt-primary);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--yt-shadow-sm);
+  overflow: hidden;
+}
+
+.yt-slot.is-live {
+  border-top-color: var(--yt-live);
+  box-shadow: var(--yt-shadow-lg);
+}
+
+.yt-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--yt-primary-light);
+  border-bottom: 1px solid var(--yt-border);
+}
+
+.yt-slot-time {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.yt-slot-kind {
+  margin: 0.1rem 0 0 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.yt-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--yt-live);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.yt-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: yt-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes yt-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* Session rows */
+.yt-sessions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yt-session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--yt-border);
+}
+
+.yt-session:last-child {
+  border-bottom: 0;
+}
+
+.yt-session-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.yt-session-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.yt-session-topic {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.yt-hall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--yt-primary-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.yt-hall.is-tbc {
+  background: var(--yt-bg-light);
+  border: 1px dashed var(--yt-border);
+  font-weight: 500;
+}
+
+.yt-watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--yt-secondary);
+  border: 2px solid var(--yt-secondary);
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--yt-transition);
+}
+
+.yt-watch:hover {
+  background: var(--yt-secondary-dark);
+  border-color: var(--yt-secondary-dark);
+  transform: translateY(-2px);
+}
+
+.yt-watch:focus-visible {
+  outline: 3px solid var(--yt-primary);
+  outline-offset: 2px;
+}
+
+.yt-note {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* ── Closing box (same look as the side events apply box) ──────────────────── */
+.yt-help {
+  padding: 30px 0 70px;
+}
+
+.yt-help-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: 36px 40px;
+  background: var(--yt-bg-white);
+  border: 1px solid var(--yt-border);
+  border-left: 4px solid var(--yt-secondary);
+  border-radius: 0 10px 10px 0;
+}
+
+.yt-help-text {
+  flex: 1 1 340px;
+}
+
+.yt-help-text h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.yt-help-text p {
+  max-width: 520px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.yt-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.yt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--yt-transition);
+}
+
+.yt-btn:hover {
+  transform: translateY(-2px);
+}
+
+.yt-btn:focus-visible {
+  outline: 3px solid var(--yt-primary);
+  outline-offset: 2px;
+}
+
+.yt-btn-primary {
+  background: var(--yt-secondary);
+  border-color: var(--yt-secondary);
+}
+
+.yt-btn-primary:hover {
+  background: var(--yt-secondary-dark);
+  border-color: var(--yt-secondary-dark);
+}
+
+.yt-btn-outline {
+  background: transparent;
+  border-color: var(--yt-primary);
+}
+
+.yt-btn-outline:hover {
+  background: var(--yt-primary);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .yt-page {
+    --yt-nav-offset: 60px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Row becomes: topic on top, then hall and button */
+  .yt-session {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1rem;
+  }
+
+  .yt-session-main {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .yt-container {
+    padding: 0 16px;
+  }
+
+  .yt-hero {
+    padding: 120px 0 50px;
+  }
+
+  .yt-tab {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .yt-schedule {
+    padding: 44px 0 30px;
+  }
+
+  .yt-slot-head {
+    padding: 0.9rem 1rem;
+  }
+
+  .yt-session {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .yt-hall {
+    justify-self: start;
+  }
+
+  .yt-watch {
+    width: 100%;
+  }
+
+  .yt-help {
+    padding: 20px 0 50px;
+  }
+
+  .yt-help-box {
+    padding: 26px 20px;
+  }
+
+  .yt-help-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .yt-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-live-dot {
+    animation: none;
+  }
+
+  .yt-tab,
+  .yt-filter,
+  .yt-watch,
+  .yt-btn {
+    transition: none;
+  }
+
+  .yt-watch:hover,
+  .yt-btn:hover {
+    transform: none;
+  }
+}
+
+/* ── Text colour safeguards ────────────────────────────────────────────────── */
+/* Global h1/h2/h3/p/a/button styles elsewhere on the site have overridden
+   colours before. These rules are scoped to .yt-page so every line of text
+   stays readable on its background. */
+.yt-page h1::before,
+.yt-page h1::after,
+.yt-page h3::before,
+.yt-page h3::after {
+  content: none !important;
+  display: none !important;
+}
+
+.yt-page h1,
+.yt-page h2,
+.yt-page h3,
+.yt-page p {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+
+/* Dark hero: white text */
+.yt-page .yt-hero h1,
+.yt-page .yt-hero-lead,
+.yt-page .yt-breadcrumb,
+.yt-page .yt-breadcrumb-link,
+.yt-page .yt-breadcrumb-current {
+  color: #ffffff !important;
+}
+
+.yt-page .yt-badge {
+  color: #f5e6d9 !important;
+}
+
+/* Tabs and filters */
+.yt-page .yt-tab-day,
+.yt-page .yt-tab-date,
+.yt-page .yt-filter {
+  color: var(--yt-text-dark);
+}
+
+.yt-page .yt-tab.is-active .yt-tab-day,
+.yt-page .yt-tab.is-active .yt-tab-date,
+.yt-page .yt-filter.is-active {
+  color: #ffffff !important;
+}
+
+.yt-page .yt-tab-live,
+.yt-page .yt-live-badge {
+  color: #ffffff !important;
+}
+
+.yt-page .yt-filters-label {
+  color: var(--yt-text-medium);
+}
+
+.yt-page .yt-filter-count {
+  color: var(--yt-primary);
+}
+
+.yt-page .yt-filter.is-active .yt-filter-count {
+  color: #ffffff;
+}
+
+/* Programme */
+.yt-page .yt-day-head h2 {
+  color: var(--yt-primary) !important;
+}
+
+.yt-page .yt-day-head p,
+.yt-page .yt-note {
+  color: var(--yt-text-medium) !important;
+}
+
+.yt-page .yt-slot-time {
+  color: var(--yt-primary) !important;
+}
+
+.yt-page .yt-slot-kind {
+  color: var(--yt-text-medium) !important;
+  margin-left: 1.5rem;
+}
+
+.yt-page .yt-session-label {
+  color: var(--yt-secondary-dark) !important;
+}
+
+.yt-page .yt-session-topic {
+  color: var(--yt-text-dark) !important;
+}
+
+.yt-page .yt-hall {
+  color: var(--yt-primary);
+}
+
+.yt-page .yt-hall.is-tbc {
+  color: var(--yt-text-light);
+}
+
+.yt-page .yt-watch,
+.yt-page .yt-watch:hover {
+  color: #ffffff !important;
+}
+
+/* Closing box */
+.yt-page .yt-help-text h2 {
+  color: var(--yt-primary) !important;
+}
+
+.yt-page .yt-help-text p {
+  color: var(--yt-text-medium) !important;
+}
+
+.yt-page .yt-btn-primary,
+.yt-page .yt-btn-primary:hover {
+  color: #ffffff !important;
+}
+
+.yt-page .yt-btn-outline {
+  color: var(--yt-primary) !important;
+}
+
+.yt-page .yt-btn-outline:hover {
+  color: #ffffff !important;
+}

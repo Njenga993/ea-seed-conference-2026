@@ -15,7 +15,7 @@ const isDesktop = () =>
 // Set this to whichever path your router actually defines.
 
 
-type DropdownKey = "accommodation" | "contact";
+type DropdownKey = "sideevents" | "accommodation" | "contact";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -175,6 +175,9 @@ const Navbar = () => {
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
+  const sideEventsActive =
+    location.pathname === "/call-for-sideevents" ||
+    location.pathname === "/live-streams";
   const accommodationActive = location.pathname === "/accommodation" || location.pathname === "/ebola-update" || location.pathname === "/logistics";
   const contactActive =
     location.pathname === "/contact" ||
@@ -250,14 +253,61 @@ const Navbar = () => {
                 Exhibitors
               </Link>
             </li>
-            <li className="nav-item">
+            {/* Side events dropdown */}
+            <li
+              className={`nav-item nav-item-dropdown ${openDropdown === "sideevents" ? "open" : ""}`}
+              {...dropdownHandlers("sideevents")}
+            >
               <Link
                 to="/call-for-sideevents"
-                onClick={closeMenus}
-                className={`nav-link ${location.pathname === "/call-for-sideevents" ? "active" : ""}`}
+                onClick={(e) => handleParentClick(e, "sideevents")}
+                aria-haspopup="true"
+                aria-expanded={openDropdown === "sideevents"}
+                className={`nav-link ${sideEventsActive ? "active" : ""}`}
               >
                 SideEvents
+                <svg
+                  className="dropdown-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 4l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </Link>
+
+              <ul className="nav-dropdown">
+                <li>
+                  <Link
+                    to="/call-for-sideevents"
+                    onClick={closeMenus}
+                    className={`nav-dropdown-link ${
+                      location.pathname === "/call-for-sideevents" ? "nav-dropdown-link-active" : ""
+                    }`}
+                  >
+                    Side Events
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/livestream"
+                    onClick={closeMenus}
+                    className={`nav-dropdown-link ${
+                      location.pathname === "/livestream" ? "nav-dropdown-link-active" : ""
+                    }`}
+                  >
+                    Live Stream
+                  </Link>
+                </li>
+              </ul>
             </li>
 
             <li className="nav-item">
