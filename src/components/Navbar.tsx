@@ -298,13 +298,13 @@ const Navbar = () => {
                 </li>
                 <li>
                   <Link
-                    to="/livestream"
+                    to="/how-to-submit-abstract"
                     onClick={closeMenus}
                     className={`nav-dropdown-link ${
-                      location.pathname === "/livestream" ? "nav-dropdown-link-active" : ""
+                      location.pathname === "/how-to-submit-abstract" ? "nav-dropdown-link-active" : ""
                     }`}
                   >
-                    Live Stream
+                    Abstract Submission
                   </Link>
                 </li>
               </ul>
@@ -312,11 +312,11 @@ const Navbar = () => {
 
             <li className="nav-item">
               <Link
-                to="/how-to-submit-abstract"
+                to="/livestream"
                 onClick={closeMenus}
-                className={`nav-link ${location.pathname === "/how-to-submit-abstract" ? "active" : ""}`}
+                className={`nav-link ${location.pathname === "/livestream" ? "active" : ""}`}
               >
-                Abstract Submission
+                Live Stream
               </Link>
             </li>
 
