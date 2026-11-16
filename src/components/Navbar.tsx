@@ -316,7 +316,7 @@ const Navbar = () => {
                 onClick={closeMenus}
                 className={`nav-link ${location.pathname === "/livestream" ? "active" : ""}`}
               >
-                Live Stream
+                Conference Program
               </Link>
             </li>
 
