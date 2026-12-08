@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import "../styles/Registration.css";
 
 const GOOGLE_FORM_URL =
-  "https://api.eaindigenousseedconference.org/";
+  "/registration-abstract"; // External Google Form URL
 
 const Registration = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -125,10 +125,6 @@ const Registration = () => {
               </li>
               <li className="home-feature-item">
                 <span className="home-feature-icon">✓</span>
-                <span>Certificate of participation</span>
-              </li>
-              <li className="home-feature-item">
-                <span className="home-feature-icon">✓</span>
                 <span>Networking opportunities</span>
               </li>
             </ul>
@@ -172,10 +168,6 @@ const Registration = () => {
                 <span className="home-feature-icon">✓</span>
                 <span>Lunch & refreshments</span>
               </li>
-              <li className="home-feature-item">
-                <span className="home-feature-icon">✓</span>
-                <span>Certificate of participation</span>
-              </li>
             </ul>
             <a
               href={GOOGLE_FORM_URL}
@@ -216,10 +208,6 @@ const Registration = () => {
               <li className="home-feature-item">
                 <span className="home-feature-icon">✓</span>
                 <span>Q&A participation</span>
-              </li>
-              <li className="home-feature-item">
-                <span className="home-feature-icon">✓</span>
-                <span>Digital certificate</span>
               </li>
             </ul>
             <a

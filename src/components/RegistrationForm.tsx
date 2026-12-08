@@ -391,7 +391,7 @@ const RegistrationForm = () => {
                         <li>Access to all conference sessions</li>
                         <li>Conference materials & resources</li>
                         <li>Lunch & refreshments</li>
-                        <li>Certificate of participation</li>
+                        
                       </ul>
                     </div>
                   </label>
@@ -419,7 +419,7 @@ const RegistrationForm = () => {
                         <li>Live streaming of all sessions</li>
                         <li>Virtual networking rooms</li>
                         <li>Digital conference materials</li>
-                        <li>Digital certificate</li>
+                        
                       </ul>
                     </div>
                   </label>

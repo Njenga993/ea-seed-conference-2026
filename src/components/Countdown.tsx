@@ -5,10 +5,10 @@ import "../styles/countdown.css";
 
 // ── Update these two before shipping ──────────────────────────────────────
 import posterImage from "../assets/campaign.jpg"; // swap in the real poster asset
-const SIDE_EVENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdUDLfN291bFxb4ybfMqzb1Lqvz0ywEpvO43rPr8ZbVGdHqiA/viewform";
+const SIDE_EVENT_FORM_URL = "/";
 // ────────────────────────────────────────────────────────────────────────
 
-const REGISTER_URL = "https://api.eaindigenousseedconference.org/";
+const REGISTER_URL = "/registration-abstract";
 const SESSION_DISMISS_KEY = "eaisc_popup_dismissed";
 
 const Countdown = () => {

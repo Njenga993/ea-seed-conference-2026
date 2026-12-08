@@ -16,7 +16,7 @@ const InfoCards = () => {
   const card5Ref = useRef<HTMLDivElement>(null);
 
   // External Google Form URL
-  const GOOGLE_FORM_URL = "https://api.eaindigenousseedconference.org/";
+  const GOOGLE_FORM_URL = "/registration-abstract";
 
   useEffect(() => {
     const observer = new IntersectionObserver(

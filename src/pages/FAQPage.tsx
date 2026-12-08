@@ -211,7 +211,7 @@ const FAQPage = () => {
   const [search, setSearch] = useState("");
 
   // External Google Form URL
-  const GOOGLE_FORM_URL = "https://api.eaindigenousseedconference.org/";
+  const GOOGLE_FORM_URL = "/registration-abstract";
 
   const filtered = faqs.filter((f) => {
     const matchesCategory =

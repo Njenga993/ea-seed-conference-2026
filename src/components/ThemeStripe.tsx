@@ -12,7 +12,7 @@ const ThemeStripe = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   // External Google Form URL
-  const GOOGLE_FORM_URL = "https://api.eaindigenousseedconference.org/";
+  const GOOGLE_FORM_URL = "/registration-abstract";
 
   // Mouse highlight effect
   useEffect(() => {

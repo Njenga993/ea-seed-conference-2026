@@ -150,14 +150,7 @@ const RegistrationPage = () => {
           text: "Registration fees vary by category: International Delegates ($400), African Delegates ($200), Farmers ($150), and Virtual Participants ($100). Early bird discounts are available until October 31, 2026.",
         },
       },
-      {
-        "@type": "Question",
-        name: "What is included in the registration fee?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Registration includes access to all conference sessions, conference materials, lunch and refreshments, certificate of participation, and networking opportunities. Virtual participation includes live streaming access, digital materials, and virtual networking.",
-        },
-      },
+      
       {
         "@type": "Question",
         name: "When is the abstract submission deadline?",
