@@ -148,7 +148,7 @@ body {
 /* ─── Mobile: hide label, keep flag only ─── */
 @media (max-width: 640px) {
   .lang-selected-label {
-    display: none;
+    display: inline;
   }
 
   .lang-trigger {

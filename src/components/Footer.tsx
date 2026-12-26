@@ -1,199 +1,83 @@
 // components/Footer.tsx
+import { useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
+import { GrowingMark, Pill, Title } from "./ui/Motion";
+import { EMAIL, PHONE, PHONE_HREF } from "../data/contact";
+import { delegateLinks, mainLinks } from "../data/siteLinks";
+import stage from "../assets/event/hero-stage.webp";
+import ssnLogo from "../assets/ssklogo.webp";
+import "../styles/siteFooter.css";
 
-import "../styles/Footer.css";
+const Ask = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
+  return (
+    <div className="ask" ref={ref}>
+      <motion.img src={stage} alt="Performers on stage in front of the conference banner" style={{ scale }} loading="lazy" />
+      <div className="ask__card">
+        <Title text="Keep the seed" soft="moving" />
+        <p>Have a question about the conference, or want to work with us on farmers' seed? Write or call.</p>
+        <Pill to="/contact">Talk to us</Pill>
+      </div>
+    </div>
+  );
+};
+
+const line = "Every seed has a story";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
- 
-  
-
-
-
-
-
+  const { pathname } = useLocation();
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        {/* Main Footer Content */}
-        <div className="footer-main">
-          <div className="footer-section about">
-            <h3>1st Eastern Africa Indigenous Seed Conference 2026</h3>
-            <p className="footer-description">
-              The 1st Eastern Africa Indigenous Seed Conference brings together
-              farmers, researchers, policymakers, and seed advocates to champion
-              seed sovereignty and strengthen farmer-managed seed systems across
-              the region.
-            </p>
-            <div className="footer-social">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="LinkedIn"
-              >
-                <span className="social-icon">in</span>
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="X / Twitter"
-              >
-                <span className="social-icon">x</span>
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="Facebook"
-              >
-                <span className="social-icon">fb</span>
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label="YouTube"
-              >
-                <span className="social-icon">yt</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="footer-section">
-            <h4>Quick Links</h4>
-            <ul className="footer-links">
-              <li>
-                <a href="/about">About the Conference</a>
-              </li>
-              <li>
-                <a href="/registration-abstract">Registration</a>
-              </li>
-              <li>
-                <a href="/contact">Contact Us</a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer-section">
-            <h4>For Attendees</h4>
-            <ul className="footer-links">
-              <li>
-                <a href="/accommodation">Accommodation</a>
-              </li>
-              <li>
-                <a href="/contact">Venue Information</a>
-              </li>
-              <li>
-                <a href="/faqs">FAQ</a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer-section">
-            <h4>Contact</h4>
-            <ul className="footer-contact">
-              <li>
-                <span className="contact-icon">mail</span>
-                <a href="mailto:info@eaindigenousseedconference.org">
-                  info@eaindigenousseedconference.org
-                </a>
-              </li>
-              <li>
-                <span className="contact-icon">call</span>
-                <a href="tel:+254712451777">+254 712 451 777</a>
-              </li>
-              <li>
-                <span className="contact-icon">pin</span>
-                <span>
-                  Catholic university of Eastern Africa, Nairobi, Kenya
+    <MotionConfig reducedMotion="user">
+      <footer className="ea foot">
+        {/* Inner pages end with their own closing panel. */}
+        {pathname === "/" && <Ask />}
+        <div className="foot__box">
+          <p className="foot__line" aria-label={line}>
+            <span aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <span key={i}>
+                  {line}
+                  <svg viewBox="-20 -30 40 56"><path d="M0 -26.7C12.5 -19.1 17.1 -7.7 17.1 2.8C17.1 15.1 9.5 22.7 0 22.7C-9.5 22.7 -17.1 15.1 -17.1 2.8C-17.1 -7.7 -12.5 -19.1 0 -26.7Z" /></svg>
                 </span>
-              </li>
-              <li>
-                <span className="contact-icon">date</span>
-                <span>17–20 November 2026</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Collapsible FAQ Section 
-        <div className="footer-faq-container">
-          <button
-            className={`footer-faq-header ${faqExpanded ? "expanded" : ""}`}
-            onClick={toggleFaqSection}
-            aria-expanded={faqExpanded}
-          >
-            <div className="faq-header-left">
-              <span className="faq-section-badge">Inquiries</span>
-              <h4>Frequently Asked Questions</h4>
-              <p className="footer-faq-subtitle">
-                Common questions about the conference
-              </p>
+              ))}
+            </span>
+          </p>
+          <div className="foot__grid">
+            <div className="foot__brand">
+              <GrowingMark />
+              <p>Eastern Africa<br />Indigenous Seed<br />Conference</p>
             </div>
-            <div className="faq-header-right">
-              <span className="faq-header-icon">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  {faqExpanded ? (
-                    <path d="M18 12H6" strokeLinecap="round" />
-                  ) : (
-                    <path d="M12 6v12M6 12h12" strokeLinecap="round" />
-                  )}
-                </svg>
-              </span>
-            </div>
-          </button>
-
-        </div>*/}
-
-        {/* Footer Bottom with Powered by KSPACE */}
-        <div className="footer-bottom">
-          <div className="footer-bottom-content">
-            <p className="copyright">
-              (c) {currentYear} 1st Eastern Africa Indigenous Seed Conference.
-              All rights reserved.
-            </p>
-            <div className="footer-bottom-links">
-              <a href="/privacy">Privacy Policy</a>
-              <span className="separator">|</span>
-              <a href="/terms">Terms of Use</a>
-              <span className="separator">|</span>
-              <a href="/cookies">Cookie Policy</a>
-              <span className="separator">|</span>
-              <a href="/accessibility">Accessibility</a>
-            </div>
-          </div>
-
-          {/* Powered by KSPACE */}
-          <div className="footer-powered-wrapper">
-            <div className="footer-powered">
-              <span className="powered-text">Powered by</span>
-              <a
-                href="https://njenga993.github.io/kspace/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="powered-link"
-              >
-                <span className="powered-link-text">KSPACE</span>
-                <span className="powered-link-arrow">→</span>
+            <nav aria-label="Conference">
+              <h3>The conference</h3>
+              <ul>{mainLinks.map((l) => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}</ul>
+            </nav>
+            <nav aria-label="2026 delegate information">
+              <h3>2026 delegates</h3>
+              <ul>{delegateLinks.map((l) => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}</ul>
+            </nav>
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                <li><a href={`mailto:${EMAIL}`}>info@eaindigenousseed<wbr />conference.org</a></li>
+                <li><a href={PHONE_HREF}>{PHONE}</a></li>
+              </ul>
+              <a className="foot__host" href="https://seedsaverskenya.org">
+                <img src={ssnLogo} alt="" width="52" height="52" loading="lazy" />
+                <span>Convened by Seed Savers Network</span>
               </a>
             </div>
-            <div className="powered-decoration"></div>
+          </div>
+          <div className="foot__base">
+            <p>© {new Date().getFullYear()} Eastern Africa Indigenous Seed Conference</p>
+            <p>First held 17–20 November 2026, Catholic University of Eastern Africa, Nairobi</p>
+            <p>Powered by <a href="https://njenga993.github.io/kspace/">KSPACE</a></p>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </MotionConfig>
   );
 };
 

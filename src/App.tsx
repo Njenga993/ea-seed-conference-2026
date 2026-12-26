@@ -1,14 +1,12 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Loader from "./components/Loader";
 import BackToTop from "./components/BackToTop";
 import LanguageTranslator from "./components/LanguageTranslator";
-import Countdown from "./components/Countdown";
 /*import ProgramPage from "./pages/ProgramPage";
 import SpeakersPage from "./pages/SpeakersPage";*/
 import CallForSideEventsPage from "./pages/CallForSideEventsPage";
@@ -30,41 +28,17 @@ import LiveStreamPage from "./pages/LiveStreamPage";
 //import CheckIn from "./pages/CheckIn";
 //import AdminDashboard from "./pages/AdminDashboard";
 
-// Wrapper component to handle route changes
+// Needs to sit inside BrowserRouter to read the current route
 function AppContent() {
   const location = useLocation();
-  const [loading, setLoading] = useState(false);
-
+  // Start each new page at the top.
   useEffect(() => {
-    // Show loader on route change
-    setLoading(true);
-
-    // Hide loader after a short delay
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 500);
-
-    return () => clearTimeout(timer);
+    window.scrollTo(0, 0);
   }, [location.pathname]);
-
-  const handleLoadingComplete = () => {
-    console.log("Loading completed");
-  };
 
   return (
     <>
-      {/* Loader Component */}
-      {loading && <Loader onLoadingComplete={handleLoadingComplete} />}
-
-      {/* Main App Content */}
-      <div
-        className="app-container"
-        style={{
-          opacity: loading ? 0 : 1,
-          transition: "opacity 0.3s ease-in-out",
-          visibility: loading ? "hidden" : "visible",
-        }}
-      >
+      <div className="app-container">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -125,9 +99,6 @@ function AppContent() {
         <LanguageTranslator />
         {/* Back to Top Button */}
         <BackToTop />
-        
-        {/* Countdown Popup - rendered outside the Routes so it appears on every page */}
-        <Countdown />
       </div>
     </>
   );

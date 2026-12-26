@@ -5,22 +5,21 @@ import type { JSX } from "react";
 interface Language {
   code: string;
   label: string;
-  flag: string;
 }
 
 const LANGUAGES: Language[] = [
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "fr", label: "Français", flag: "🇫🇷" },
-  { code: "es", label: "Español", flag: "🇪🇸" },
-  { code: "de", label: "Deutsch", flag: "🇩🇪" },
-  { code: "ar", label: "العربية", flag: "🇸🇦" },
-  { code: "zh-CN", label: "中文", flag: "🇨🇳" },
-  { code: "pt", label: "Português", flag: "🇵🇹" },
-  { code: "sw", label: "Kiswahili", flag: "🇰🇪" },
-  { code: "hi", label: "हिन्दी", flag: "🇮🇳" },
-  { code: "ru", label: "Русский", flag: "🇷🇺" },
-  { code: "ja", label: "日本語", flag: "🇯🇵" },
-  { code: "it", label: "Italiano", flag: "🇮🇹" },
+  { code: "en", label: "English" },
+  { code: "fr", label: "Français" },
+  { code: "es", label: "Español" },
+  { code: "de", label: "Deutsch" },
+  { code: "ar", label: "العربية" },
+  { code: "zh-CN", label: "中文" },
+  { code: "pt", label: "Português" },
+  { code: "sw", label: "Kiswahili" },
+  { code: "hi", label: "हिन्दी" },
+  { code: "ru", label: "Русский" },
+  { code: "ja", label: "日本語" },
+  { code: "it", label: "Italiano" },
 ];
 
 declare global {
@@ -150,7 +149,6 @@ export default function LanguageTranslator(): JSX.Element {
           aria-label="Select language"
           title={`Language: ${selected.label}`}
         >
-          <span className="lang-flag">{selected.flag}</span>
           <span className="lang-selected-label">{selected.label}</span>
           <svg
             className={`lang-chevron ${open ? "open" : ""}`}
@@ -181,7 +179,6 @@ export default function LanguageTranslator(): JSX.Element {
                 }`}
                 onClick={() => handleSelect(lang)}
               >
-                <span className="lang-flag">{lang.flag}</span>
                 <span className="lang-option-label">{lang.label}</span>
               </li>
             ))}

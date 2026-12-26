@@ -1,0 +1,39 @@
+.nav { position: fixed; inset: calc(var(--frame) + 10px) 0 auto; z-index: 1000; padding-inline: calc(var(--frame) + 10px); pointer-events: none; }
+.nav__bar { position: relative; display: flex; align-items: center; gap: 20px; max-width: 1400px; height: 76px; margin-inline: auto; padding: 8px 8px 8px 18px; border-radius: 40px; background: #fff; box-shadow: 0 10px 34px rgb(8 30 20 / 0.13); pointer-events: auto; }
+.nav__brand { flex: 0 1 auto; min-width: 0; margin-right: auto; }
+.nav__brand img { display: block; width: auto; height: 56px; }
+.nav nav, .nav nav > ul { display: flex; align-items: center; }
+.nav nav > ul > li, .nav__more { position: relative; }
+.nav nav > ul > li > i, .nav__more > i { position: absolute; inset: 0; border-radius: 30px; background: var(--mist); }
+.nav nav > ul > li > a, .nav__more > button { position: relative; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 17px 0; border: 0; background: none; color: var(--ink); font-size: 1.0625rem; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.nav nav a[aria-current="page"] { font-weight: 700; color: var(--leaf); }
+.nav__more svg { width: 18px; margin-top: -3px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.25s; }
+.nav__more button[aria-expanded="true"] svg { rotate: 180deg; }
+.nav__more > ul { position: absolute; top: calc(100% + 20px); right: 0; width: 230px; padding: 12px; border-radius: 24px; background: var(--leaf); color: #fff; transform-origin: 80% 0; }
+.nav__more > ul a { display: block; padding: 10px 16px 7px; border-radius: 14px; font-weight: 500; text-decoration: none; }
+.nav__more > ul a:hover { background: var(--maize); color: var(--ink); }
+.nav__toggle { display: none; }
+
+@media (max-width: 1240px) {
+  .nav nav, .nav__cta { display: none; }
+  .nav__bar { height: 68px; padding-left: 14px; }
+  .nav__brand img { width: 100%; max-width: 232px; height: auto; }
+  .nav__toggle { position: relative; flex: none; display: block; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--leaf); cursor: pointer; }
+  .nav__toggle i { position: absolute; left: 15px; top: 21px; width: 22px; height: 2.5px; border-radius: 2px; background: #fff; transition: translate 0.3s, rotate 0.3s; }
+  .nav__toggle i + i { top: 29px; }
+  .nav__toggle.is-open i { translate: 0 4px; rotate: 45deg; }
+  .nav__toggle.is-open i + i { translate: 0 -4px; rotate: -45deg; }
+}
+.nav-phone { position: fixed; inset: 0; z-index: 999; padding: 112px 28px 40px; background: var(--leaf); color: #fff; overflow-y: auto; }
+.nav-phone > ul:first-child a { display: block; padding: 5px 0; font-size: clamp(2.5rem, 11.5vw, 4rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; text-decoration: none; }
+.nav-phone a[aria-current="page"] { color: var(--maize); }
+.nav-phone > p { margin-top: 28px; color: #cfdcd3; }
+.nav-phone__small { columns: 2; }
+.nav-phone__small a { display: inline-block; padding: 7px 0; font-weight: 500; text-decoration: none; }
+.ea .nav-phone__reach { display: flex; flex-wrap: wrap; gap: 8px 28px; color: #fff; font-weight: 600; }
+body:has(.nav-phone) .lang-floating, body:has(.nav-phone) .back-to-top { display: none; }
+
+/* The two floating buttons share the bottom right corner: language below, "Top" above it. */
+body .lang-floating { right: calc(var(--frame) + 12px); bottom: calc(var(--frame) + 12px); }
+body .back-to-top { right: calc(var(--frame) + 12px); bottom: calc(var(--frame) + 64px); background: var(--maize); color: var(--ink); }
+body .back-to-top:hover { background: var(--maize-light); }

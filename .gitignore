@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local design backups
+_before-redesign/
+_design-*/
+brand/*.pptx

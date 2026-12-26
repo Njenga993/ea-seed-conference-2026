@@ -1,12 +1,14 @@
 // components/RegistrationForm.tsx
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import "../styles/RegistrationForm.css";
-
-// Import hero background image
-import heroBackground from "../assets/form.webp";
+import PageSeo from "./page/PageSeo";
+import { Facts, HeldNote, Page, PageHero, Seed } from "./page/PageParts";
+import { Pill } from "./ui/Motion";
+import { EVENT_HELD } from "../data/edition";
+import photo from "../assets/pages/kunde.webp";
+import "../styles/contactUs.css";
 
 // EmailJS Configuration - TWO SEPARATE ACCOUNTS
 
@@ -54,10 +56,16 @@ interface Pricing {
   galaDinner: number;
 }
 
+const ways: { id: "delegate" | "farmer" | "virtual"; name: string; items: string[] }[] = [
+  { id: "delegate", name: "Delegate", items: ["Access to all conference sessions", "Conference materials & resources", "Lunch & refreshments"] },
+  { id: "farmer", name: "Farmer", items: ["Access to all conference sessions", "Farm-focused workshops", "Conference materials", "Lunch & refreshments"] },
+  { id: "virtual", name: "Virtual participant", items: ["Live streaming of all sessions", "Virtual networking rooms", "Digital conference materials"] },
+];
+
 const RegistrationForm = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const formRef = useRef<HTMLFormElement>(null);
+  const top = useRef<HTMLDivElement>(null);
 
   // DON'T use emailjs.init() - we'll pass keys with each send
 
@@ -156,13 +164,13 @@ const RegistrationForm = () => {
   const handleNext = () => {
     if (validateStep(currentStep)) {
       setCurrentStep((prev) => prev + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
   const handlePrev = () => {
     setCurrentStep((prev) => prev - 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -224,24 +232,20 @@ const RegistrationForm = () => {
       };
 
       // STEP 1: Send admin notification using GMAIL account
-      console.log("Sending admin notification via Gmail account...");
-      const adminResult = await emailjs.send(
+      await emailjs.send(
         GMAIL_SERVICE_ID,
         ADMIN_TEMPLATE_ID,
         adminParams,
         GMAIL_PUBLIC_KEY // Pass Gmail account public key
       );
-      console.log("✅ Admin notification sent:", adminResult.status);
 
       // STEP 2: Send user acknowledgment using CPANEL account
-      console.log("Sending acknowledgment via cPanel account...");
-      const userResult = await emailjs.send(
+      await emailjs.send(
         CPANEL_SERVICE_ID,
         ACK_TEMPLATE_ID,
         userParams,
         CPANEL_PUBLIC_KEY // Pass cPanel account public key
       );
-      console.log("✅ Acknowledgment sent:", userResult.status);
 
       setSubmitStatus("success");
       setSubmitMessage(
@@ -259,310 +263,168 @@ const RegistrationForm = () => {
         });
       }, 3000);
 
-    } catch (error: any) {
+    } catch (error) {
       console.error("Error:", error);
       setSubmitStatus("error");
-      setSubmitMessage("Something went wrong. Please try again.");
+      setSubmitMessage("The registration was not sent. Check your connection and try again, or email registration@eaindigenousseedconference.org.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const stepVariants = {
-    hidden: { opacity: 0, x: 50 },
-    visible: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -50 },
-  };
+  const field = (name: keyof FormData, label: string, type = "text", auto?: string) => (
+    <div>
+      <label className={`field ${errors[name] ? "field--bad" : ""}`}>
+        <input type={type} name={name} value={String(formData[name])} onChange={handleChange} placeholder=" " autoComplete={auto} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-error` : undefined} />
+        <span>{label}</span>
+      </label>
+      {errors[name] && <p className="field__error" id={`${name}-error`}>{errors[name]}</p>}
+    </div>
+  );
+
+  const choice = (name: "category" | "hearAbout", label: string, options: [string, string][]) => (
+    <label className="pickone">
+      <span>{label}</span>
+      <select name={name} value={formData[name]} onChange={handleChange}>
+        <option value="">Please select</option>
+        {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+      </select>
+    </label>
+  );
+
+  const fee = formData.registrationType ? PRICING[formData.registrationType] : 0;
+  const lines = [
+    { label: ways.find((w) => w.id === formData.registrationType)?.name ?? "No type chosen yet", value: formatCurrency(fee) },
+    ...(formData.excursion ? [{ label: "Field excursion", value: formatCurrency(PRICING.excursion) }] : []),
+    ...(formData.galaDinner ? [{ label: "Gala dinner", value: formatCurrency(PRICING.galaDinner) }] : []),
+    { label: "Total to pay", value: formatCurrency(calculateTotal()) },
+  ];
 
   return (
-    <motion.div
-      className="registration-form-page"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <div className="registration-container">
-        <div
-          className="registration-header"
-          style={{ backgroundImage: `url(${heroBackground})` }}
+    <>
+      <PageSeo title="Register" description="Register for the Eastern Africa Indigenous Seed Conference 2026 as a delegate, farmer or virtual participant." path="/register" />
+      <Page>
+        <PageHero
+          name="Register"
+          photo={photo}
+          alt="White kunde seeds in a clay bowl, labelled by hand"
+          focus="50% 60%"
+          title="Save"
+          soft="your seat"
+          lead={EVENT_HELD ? "Registration for the 2026 conference is closed." : "Three short steps to join the Eastern Africa Indigenous Seed Conference 2026."}
         >
-          <div className="header-overlay"></div>
-          <div className="header-pattern" aria-hidden="true"></div>
-          <div className="header-content">
-            <h1>Conference Registration</h1>
-            <p>
-              Complete your registration for the Eastern Africa Indigenous Seed
-              Conference 2026
-            </p>
+          {EVENT_HELD && <Pill to="/contact">Ask about the next one</Pill>}
+        </PageHero>
+        <HeldNote>You can still watch every session, or ask the team to tell you when the next edition opens.</HeldNote>
 
-            <div className="registration-progress">
-              <div className={`progress-step ${currentStep >= 1 ? "active" : ""} ${currentStep > 1 ? "completed" : ""}`}>
-                <span className="step-number">1</span>
-                <span className="step-label">Personal Info</span>
-              </div>
-              <div className={`progress-line ${currentStep >= 2 ? "active" : ""}`}></div>
-              <div className={`progress-step ${currentStep >= 2 ? "active" : ""} ${currentStep > 2 ? "completed" : ""}`}>
-                <span className="step-number">2</span>
-                <span className="step-label">Registration</span>
-              </div>
-              <div className={`progress-line ${currentStep >= 3 ? "active" : ""}`}></div>
-              <div className={`progress-step ${currentStep >= 3 ? "active" : ""}`}>
-                <span className="step-number">3</span>
-                <span className="step-label">Review</span>
-              </div>
+        {EVENT_HELD ? (
+          <section className="wrap sec sec--last">
+            <div className="actions">
+              <Pill tone="green" to="/livestream">Watch the sessions</Pill>
+              <Pill to="/registration-abstract">See the 2026 options</Pill>
             </div>
-          </div>
-        </div>
+          </section>
+        ) : (
+          <section className="wrap sec sec--last">
+            <div className="reg" ref={top}>
+              <ol className="reg__steps">
+                {["Your details", "Your place", "Check and send"].map((s, i) => (
+                  <li key={s} aria-current={currentStep === i + 1 ? "step" : undefined} className={currentStep > i ? "is-on" : ""}>
+                    <Seed />
+                    <span>{s}</span>
+                  </li>
+                ))}
+                <motion.i aria-hidden="true" initial={false} animate={{ scaleX: (currentStep - 1) / 2 }} transition={{ duration: 0.6, ease: [0.2, 0.75, 0.2, 1] }} />
+              </ol>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="registration-form">
-          <AnimatePresence mode="wait">
-            {currentStep === 1 && (
-              <motion.div key="step1" className="form-step" variants={stepVariants} initial="hidden" animate="visible" exit="exit" transition={{ duration: 0.3 }}>
-                <h2>Personal Information</h2>
+              <form onSubmit={handleSubmit} noValidate>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div key={currentStep} className="form" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.3 }}>
+                    {currentStep === 1 && (
+                      <>
+                        <h2>Your details</h2>
+                        {field("fullName", "Full name (required)", "text", "name")}
+                        <div className="form__pair">
+                          {field("email", "Email address (required)", "email", "email")}
+                          {field("phone", "Phone number (required)", "tel", "tel")}
+                        </div>
+                        {field("country", "Country (required)", "text", "country-name")}
+                        <div className="form__pair">
+                          {field("organization", "Organization or institution", "text", "organization")}
+                          {field("position", "Position or title", "text", "organization-title")}
+                        </div>
+                        {choice("category", "Category", [["researcher", "Researcher/Academic"], ["farmer", "Farmer"], ["student", "Student"], ["ngo", "NGO Representative"], ["government", "Government Official"], ["private", "Private Sector"], ["media", "Media"], ["other", "Other"]])}
+                      </>
+                    )}
 
-                <div className="form-group">
-                  <label htmlFor="fullName">Full Name *</label>
-                  <input type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} className={errors.fullName ? "error" : ""} placeholder="Enter your full name" />
-                  {errors.fullName && <span className="error-text">{errors.fullName}</span>}
-                </div>
+                    {currentStep === 2 && (
+                      <>
+                        <h2>Your place</h2>
+                        <fieldset className="cards">
+                          <legend>How will you take part?</legend>
+                          {ways.map((w) => (
+                            <label key={w.id}>
+                              <input type="radio" name="registrationType" value={w.id} checked={formData.registrationType === w.id} onChange={handleChange} />
+                              <span>
+                                <b>{w.name}</b>
+                                <strong>{formatCurrency(PRICING[w.id])}</strong>
+                                {w.items.map((t) => <small key={t}>{t}</small>)}
+                              </span>
+                            </label>
+                          ))}
+                        </fieldset>
+                        {errors.registrationType && <p className="field__error">{errors.registrationType}</p>}
+                        <fieldset className="cards cards--two">
+                          <legend>Optional add-ons</legend>
+                          <label>
+                            <input type="checkbox" name="excursion" checked={formData.excursion} onChange={handleChange} />
+                            <span><b>Field excursion</b><strong>{formatCurrency(PRICING.excursion)}</strong><small>Visit local agricultural projects and indigenous seed banks. Includes transportation and lunch.</small></span>
+                          </label>
+                          <label>
+                            <input type="checkbox" name="galaDinner" checked={formData.galaDinner} onChange={handleChange} />
+                            <span><b>Gala dinner</b><strong>{formatCurrency(PRICING.galaDinner)}</strong><small>Formal networking dinner with speakers and delegates. Includes dinner and drinks.</small></span>
+                          </label>
+                        </fieldset>
+                      </>
+                    )}
 
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="email">Email Address *</label>
-                    <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} className={errors.email ? "error" : ""} placeholder="your@email.com" />
-                    {errors.email && <span className="error-text">{errors.email}</span>}
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="phone">Phone Number *</label>
-                    <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className={errors.phone ? "error" : ""} placeholder="+254 XXX XXX XXX" />
-                    {errors.phone && <span className="error-text">{errors.phone}</span>}
-                  </div>
-                </div>
+                    {currentStep === 3 && (
+                      <>
+                        <h2>Check and send</h2>
+                        {choice("hearAbout", "How did you hear about this conference?", [["website", "Conference Website"], ["social", "Social Media"], ["email", "Email Newsletter"], ["colleague", "Colleague/Peer"], ["organization", "My Organization"], ["previous", "Previous Attendee"], ["other", "Other"]])}
+                        <Facts items={[{ label: "Name", value: formData.fullName }, { label: "Email", value: formData.email }, { label: "Phone", value: formData.phone }, { label: "Country", value: formData.country }]} />
+                        <label className="agree">
+                          <input type="checkbox" name="consent" checked={formData.consent} onChange={handleChange} />
+                          <span>I confirm that the information provided is accurate and I agree to the Terms &amp; Conditions and Privacy Policy.</span>
+                        </label>
+                        {errors.consent && <p className="field__error">{errors.consent}</p>}
+                      </>
+                    )}
 
-                <div className="form-group">
-                  <label htmlFor="country">Country *</label>
-                  <input type="text" id="country" name="country" value={formData.country} onChange={handleChange} className={errors.country ? "error" : ""} placeholder="Your country" />
-                  {errors.country && <span className="error-text">{errors.country}</span>}
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="organization">Organization/Institution</label>
-                    <input type="text" id="organization" name="organization" value={formData.organization} onChange={handleChange} placeholder="Where do you work/study?" />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="position">Position/Title</label>
-                    <input type="text" id="position" name="position" value={formData.position} onChange={handleChange} placeholder="Your role" />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="category">Category</label>
-                  <select id="category" name="category" value={formData.category} onChange={handleChange}>
-                    <option value="">Select your category</option>
-                    <option value="researcher">Researcher/Academic</option>
-                    <option value="farmer">Farmer</option>
-                    <option value="student">Student</option>
-                    <option value="ngo">NGO Representative</option>
-                    <option value="government">Government Official</option>
-                    <option value="private">Private Sector</option>
-                    <option value="media">Media</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div className="form-navigation">
-                  <button type="button" className="btn-next" onClick={handleNext}>Next Step →</button>
-                </div>
-              </motion.div>
-            )}
-
-            {currentStep === 2 && (
-              <motion.div key="step2" className="form-step" variants={stepVariants} initial="hidden" animate="visible" exit="exit" transition={{ duration: 0.3 }}>
-                <h2>Select Registration Type</h2>
-
-                <div className="registration-options">
-                  <label className={`registration-option ${formData.registrationType === "delegate" ? "selected" : ""}`}>
-                    <input type="radio" name="registrationType" value="delegate" checked={formData.registrationType === "delegate"} onChange={handleChange} />
-                    <div className="option-content">
-                      <h3>Delegate</h3>
-                      <p className="option-price">{formatCurrency(PRICING.delegate)}</p>
-                      <ul>
-                        <li>Access to all conference sessions</li>
-                        <li>Conference materials & resources</li>
-                        <li>Lunch & refreshments</li>
-                        
-                      </ul>
+                    <p className={`reg__say reg__say--${submitStatus}`} role="status">{submitMessage}</p>
+                    <div className="reg__go">
+                      {currentStep > 1 && <button type="button" className="textlink" onClick={handlePrev} disabled={isSubmitting}>Back</button>}
+                      {currentStep < 3 ? (
+                        <Pill key="next" tone="green" onClick={handleNext}>Continue</Pill>
+                      ) : isSubmitting || submitStatus === "success" ? (
+                        <span className="shut">{isSubmitting ? "Sending…" : "Sent"}</span>
+                      ) : (
+                        <Pill key="send" tone="green" type="submit">Complete registration</Pill>
+                      )}
                     </div>
-                  </label>
+                  </motion.div>
+                </AnimatePresence>
+              </form>
 
-                  <label className={`registration-option ${formData.registrationType === "farmer" ? "selected" : ""}`}>
-                    <input type="radio" name="registrationType" value="farmer" checked={formData.registrationType === "farmer"} onChange={handleChange} />
-                    <div className="option-content">
-                      <h3>Farmer</h3>
-                      <p className="option-price">{formatCurrency(PRICING.farmer)}</p>
-                      <ul>
-                        <li>Access to all conference sessions</li>
-                        <li>Farm-focused workshops</li>
-                        <li>Conference materials</li>
-                        <li>Lunch & refreshments</li>
-                      </ul>
-                    </div>
-                  </label>
-
-                  <label className={`registration-option ${formData.registrationType === "virtual" ? "selected" : ""}`}>
-                    <input type="radio" name="registrationType" value="virtual" checked={formData.registrationType === "virtual"} onChange={handleChange} />
-                    <div className="option-content">
-                      <h3>Virtual Participant</h3>
-                      <p className="option-price">{formatCurrency(PRICING.virtual)}</p>
-                      <ul>
-                        <li>Live streaming of all sessions</li>
-                        <li>Virtual networking rooms</li>
-                        <li>Digital conference materials</li>
-                        
-                      </ul>
-                    </div>
-                  </label>
-                </div>
-
-                {errors.registrationType && <span className="error-text">{errors.registrationType}</span>}
-
-                <h2 style={{ marginTop: "40px" }}>Optional Add-ons</h2>
-                <div className="addons-grid">
-                  <label className={`addon-card ${formData.excursion ? "selected" : ""}`}>
-                    <input type="checkbox" name="excursion" checked={formData.excursion} onChange={handleChange} />
-                    <div className="addon-content">
-                      <h3>Field Excursion</h3>
-                      <p className="addon-price">{formatCurrency(PRICING.excursion)}</p>
-                      <p className="addon-description">Visit local agricultural projects and indigenous seed banks. Includes transportation and lunch.</p>
-                    </div>
-                  </label>
-
-                  <label className={`addon-card ${formData.galaDinner ? "selected" : ""}`}>
-                    <input type="checkbox" name="galaDinner" checked={formData.galaDinner} onChange={handleChange} />
-                    <div className="addon-content">
-                      <h3>Gala Dinner</h3>
-                      <p className="addon-price">{formatCurrency(PRICING.galaDinner)}</p>
-                      <p className="addon-description">Formal networking dinner with speakers and delegates. Includes dinner and drinks.</p>
-                    </div>
-                  </label>
-                </div>
-
-                <div className="price-summary">
-                  <h3>Registration Summary</h3>
-                  <div className="summary-item">
-                    <span>Registration Fee:</span>
-                    <span>{formatCurrency(PRICING[formData.registrationType as keyof Pricing] || 0)}</span>
-                  </div>
-                  {formData.excursion && (
-                    <div className="summary-item">
-                      <span>Field Excursion:</span>
-                      <span>{formatCurrency(PRICING.excursion)}</span>
-                    </div>
-                  )}
-                  {formData.galaDinner && (
-                    <div className="summary-item">
-                      <span>Gala Dinner:</span>
-                      <span>{formatCurrency(PRICING.galaDinner)}</span>
-                    </div>
-                  )}
-                  <div className="summary-total">
-                    <span>Total Amount:</span>
-                    <span className="total-price">{formatCurrency(calculateTotal())}</span>
-                  </div>
-                </div>
-
-                <div className="form-navigation">
-                  <button type="button" className="btn-prev" onClick={handlePrev}>← Previous</button>
-                  <button type="button" className="btn-next" onClick={handleNext}>Next Step →</button>
-                </div>
-              </motion.div>
-            )}
-
-            {currentStep === 3 && (
-              <motion.div key="step3" className="form-step" variants={stepVariants} initial="hidden" animate="visible" exit="exit" transition={{ duration: 0.3 }}>
-                <h2>Additional Information</h2>
-
-                <div className="form-group">
-                  <label htmlFor="hearAbout">How did you hear about this conference?</label>
-                  <select id="hearAbout" name="hearAbout" value={formData.hearAbout} onChange={handleChange}>
-                    <option value="">Please select</option>
-                    <option value="website">Conference Website</option>
-                    <option value="social">Social Media</option>
-                    <option value="email">Email Newsletter</option>
-                    <option value="colleague">Colleague/Peer</option>
-                    <option value="organization">My Organization</option>
-                    <option value="previous">Previous Attendee</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div className="price-summary final">
-                  <h3>Registration Summary</h3>
-                  <div className="summary-item">
-                    <span>Registration Type:</span>
-                    <span className="capitalize">{formData.registrationType || "Not selected"}</span>
-                  </div>
-                  <div className="summary-item">
-                    <span>Base Fee:</span>
-                    <span>{formatCurrency(PRICING[formData.registrationType as keyof Pricing] || 0)}</span>
-                  </div>
-                  {formData.excursion && (
-                    <div className="summary-item">
-                      <span>+ Field Excursion:</span>
-                      <span>{formatCurrency(PRICING.excursion)}</span>
-                    </div>
-                  )}
-                  {formData.galaDinner && (
-                    <div className="summary-item">
-                      <span>+ Gala Dinner:</span>
-                      <span>{formatCurrency(PRICING.galaDinner)}</span>
-                    </div>
-                  )}
-                  <div className="summary-total">
-                    <span>Total to Pay:</span>
-                    <span className="total-price">{formatCurrency(calculateTotal())}</span>
-                  </div>
-                </div>
-
-                <div className="form-group checkbox">
-                  <label className="checkbox-label">
-                    <input type="checkbox" name="consent" checked={formData.consent} onChange={handleChange} />
-                    <span className="checkbox-text">
-                      I confirm that the information provided is accurate and I agree to the{" "}
-                      <a href="/terms">Terms & Conditions</a> and{" "}
-                      <a href="/privacy">Privacy Policy</a>.
-                    </span>
-                  </label>
-                  {errors.consent && <span className="error-text">{errors.consent}</span>}
-                </div>
-
-                {submitStatus === "error" && (
-                  <div className="submit-message error">
-                    <span>⚠️</span>
-                    <span>{submitMessage}</span>
-                  </div>
-                )}
-
-                {submitStatus === "success" && (
-                  <div className="submit-message success">
-                    <span>✅</span>
-                    <span>{submitMessage}</span>
-                  </div>
-                )}
-
-                <div className="form-navigation">
-                  <button type="button" className="btn-prev" onClick={handlePrev} disabled={isSubmitting}>← Previous</button>
-                  <button type="submit" className="btn-submit" disabled={isSubmitting}>
-                    {isSubmitting ? <><span className="spinner"></span> Processing...</> : "Complete Registration"}
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </form>
-      </div>
-    </motion.div>
+              <aside className="reg__sum" aria-live="polite">
+                <h3>Your registration</h3>
+                <Facts items={lines} />
+              </aside>
+            </div>
+          </section>
+        )}
+      </Page>
+    </>
   );
 };
 

@@ -1,619 +1,404 @@
-import { Helmet } from "react-helmet-async";
-import "../styles/Sponsorship.css";
+// pages/Sponsorship.tsx
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import { Closing, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
+import { Pill, Rise } from "../components/ui/Motion";
+import { PHONE, PHONE_HREF } from "../data/contact";
+import { EVENT_HELD } from "../data/edition";
+import photo from "../assets/event/hero-dancing.webp";
 
-// Import background image
-import heroBackground from "../assets/_MG_0937.webp";
+const EMAIL = "sponsorship@eaindigenousseedconference.org";
+const INQUIRY = `mailto:${EMAIL}?subject=${encodeURIComponent("Sponsorship inquiry, EA-ISC")}`;
+
+type Cell = boolean | string;
+interface Row {
+  benefit: string;
+  platinum: Cell;
+  gold: Cell;
+  silver: Cell;
+  bronze: Cell;
+}
+type Tier = "platinum" | "gold" | "silver" | "bronze";
+const tiers: Tier[] = ["platinum", "gold", "silver", "bronze"];
+
+const packages = [
+  {
+    tier: "Platinum",
+    price: "USD 25,000",
+    badge: "Limited to 3",
+    benefits: [
+      "Premium logo placement on all conference materials (website, program, banners)",
+      "15-minute keynote speaking slot in main plenary",
+      "Full-page advertisement in conference program",
+      "Exclusive branded lounge with signage",
+      "20 complimentary registrations",
+      "VIP networking dinner with 4 seats",
+      "Logo on attendee lanyards and conference bags",
+      "Dedicated social media promotion (5 posts)",
+      "Post-conference attendee list (opt-in)",
+      "Recognition in opening and closing ceremonies",
+      "Priority exhibition booth placement (prime location)",
+      "Video testimonial featured on conference website",
+    ],
+  },
+  {
+    tier: "Gold",
+    price: "USD 15,000",
+    badge: "Limited to 5",
+    benefits: [
+      "Prominent logo placement on conference materials",
+      "10-minute speaking slot in breakout session",
+      "Half-page advertisement in conference program",
+      "12 complimentary registrations",
+      "VIP networking dinner with 2 seats",
+      "Logo on conference bags",
+      "Dedicated social media promotion (3 posts)",
+      "Post-conference attendee list (opt-in)",
+      "Recognition in opening ceremony",
+      "Standard exhibition booth",
+    ],
+  },
+  {
+    tier: "Silver",
+    price: "USD 10,000",
+    badge: "Limited to 8",
+    benefits: [
+      "Logo placement on conference website and program",
+      "Quarter-page advertisement in conference program",
+      "8 complimentary registrations",
+      "Networking dinner with 1 seat",
+      "Social media promotion (2 posts)",
+      "Post-conference attendee list (opt-in)",
+      "Standard exhibition booth",
+      "Name recognition in conference materials",
+    ],
+  },
+  {
+    tier: "Bronze",
+    price: "USD 5,000",
+    badge: "Open",
+    benefits: [
+      "Logo placement on conference website",
+      "6 complimentary registrations",
+      "Social media promotion (1 post)",
+      "Name recognition in conference program",
+      "Standard exhibition booth",
+    ],
+  },
+];
+
+const additionalOpportunities = [
+  {
+    title: "Gala Dinner Sponsor",
+    price: "USD 8,000",
+    description:
+      "Sponsor the official conference gala dinner, including branding at the venue, speaking remarks, and recognition during the event.",
+    benefits: [
+      "Exclusive naming rights for the gala dinner",
+      "5-minute speaking remarks",
+      "Logo on all gala dinner materials",
+      "Dedicated social media promotion",
+      "8 complimentary tickets to the gala",
+    ],
+  },
+  {
+    title: "Coffee Break Sponsor",
+    price: "USD 3,500",
+    description:
+      "Sponsor daily coffee breaks with branded napkins and signage at refreshment stations.",
+    benefits: [
+      "Signage at all coffee break stations",
+      "Logo on refreshment napkins",
+      "Recognition in conference program",
+      "Social media acknowledgment",
+      "2 complimentary registrations",
+    ],
+  },
+  {
+    title: "Conference Bag Sponsor",
+    price: "USD 5,000",
+    description:
+      "Provide branded conference bags distributed to all attendees.",
+    benefits: [
+      "Logo on all conference bags",
+      "Insert material (flyer/brochure) in each bag",
+      "Recognition in conference program",
+      "Social media promotion",
+      "4 complimentary registrations",
+    ],
+  },
+  {
+    title: "Lanyard & Badge Sponsor",
+    price: "USD 4,000",
+    description:
+      "Sponsor attendee lanyards and badges with prominent branding.",
+    benefits: [
+      "Logo on all attendee lanyards",
+      "Logo on all name badges",
+      "Recognition in conference program",
+      "Social media acknowledgment",
+      "4 complimentary registrations",
+    ],
+  },
+  {
+    title: "Wi-Fi Sponsor",
+    price: "USD 3,000",
+    description: "Sponsor conference Wi-Fi with branded login portal page.",
+    benefits: [
+      "Branded Wi-Fi login page",
+      "Logo on all conference materials",
+      "Social media acknowledgment",
+      "2 complimentary registrations",
+    ],
+  },
+  {
+    title: "In-Kind Sponsor",
+    price: "Custom",
+    description:
+      "Contribute goods or services (catering, printing, AV equipment, etc.) in exchange for sponsorship benefits.",
+    benefits: [
+      "Custom sponsorship package based on contribution value",
+      "Logo placement on conference materials",
+      "Recognition in program",
+      "Complimentary registrations based on value",
+    ],
+  },
+];
+
+const whySponsor = [
+  {
+    title: "Network with Decision Makers",
+    description:
+      "Connect with over 500 attendees including policymakers, researchers, farmers' organizations, and development partners from across Eastern Africa.",
+  },
+  {
+    title: "Global Visibility",
+    description:
+      "Showcase your brand to an international audience committed to seed sovereignty, agrobiodiversity, and sustainable agriculture.",
+  },
+  {
+    title: "Thought Leadership",
+    description:
+      "Position your organization as a leader in indigenous seed systems and agricultural development.",
+  },
+  {
+    title: "Partnership Opportunities",
+    description:
+      "Forge new partnerships with like-minded organizations and stakeholders in the seed sector.",
+  },
+  {
+    title: "Market Exposure",
+    description:
+      "Reach key market players and potential clients in the agricultural development space.",
+  },
+  {
+    title: "CSR Impact",
+    description:
+      "Demonstrate commitment to sustainable development and indigenous knowledge preservation.",
+  },
+];
+
+const benefitMatrix: Row[] = [
+  {
+    benefit: "Logo on Conference Website",
+    platinum: true,
+    gold: true,
+    silver: true,
+    bronze: true,
+  },
+  {
+    benefit: "Logo in Conference Program",
+    platinum: true,
+    gold: true,
+    silver: true,
+    bronze: false,
+  },
+  {
+    benefit: "Logo on Conference Banners",
+    platinum: true,
+    gold: true,
+    silver: false,
+    bronze: false,
+  },
+  {
+    benefit: "Speaking Opportunity",
+    platinum: "Keynote (15 min)",
+    gold: "Breakout (10 min)",
+    silver: false,
+    bronze: false,
+  },
+  {
+    benefit: "Advertisement in Program",
+    platinum: "Full Page",
+    gold: "Half Page",
+    silver: "Quarter Page",
+    bronze: false,
+  },
+  {
+    benefit: "Complimentary Registrations",
+    platinum: "20",
+    gold: "12",
+    silver: "8",
+    bronze: "6",
+  },
+  {
+    benefit: "Exhibition Booth",
+    platinum: "Premium",
+    gold: "Standard",
+    silver: "Standard",
+    bronze: "Standard",
+  },
+  {
+    benefit: "Social Media Promotion",
+    platinum: "5 posts",
+    gold: "3 posts",
+    silver: "2 posts",
+    bronze: "1 post",
+  },
+  {
+    benefit: "VIP Networking Dinner",
+    platinum: "4 seats",
+    gold: "2 seats",
+    silver: "1 seat",
+    bronze: false,
+  },
+  {
+    benefit: "Post-Conference Attendee List",
+    platinum: true,
+    gold: true,
+    silver: true,
+    bronze: false,
+  },
+];
+
+const show = (c: Cell) => (c === true ? "Yes" : c === false ? <span className="no">No</span> : c);
 
 const Sponsorship = () => {
-  // Sponsorship packages
-  const packages = [
-    {
-      tier: "Platinum",
-      price: "$25,000 USD",
-      badge: "Limited to 3",
-      color: "#1a472a",
-      benefits: [
-        "Premium logo placement on all conference materials (website, program, banners)",
-        "15-minute keynote speaking slot in main plenary",
-        "Full-page advertisement in conference program",
-        "Exclusive branded lounge with signage",
-        "20 complimentary registrations",
-        "VIP networking dinner with 4 seats",
-        "Logo on attendee lanyards and conference bags",
-        "Dedicated social media promotion (5 posts)",
-        "Post-conference attendee list (opt-in)",
-        "Recognition in opening and closing ceremonies",
-        "Priority exhibition booth placement (prime location)",
-        "Video testimonial featured on conference website",
-      ],
-    },
-    {
-      tier: "Gold",
-      price: "$15,000 USD",
-      badge: "Limited to 5",
-      color: "#c17b3c",
-      benefits: [
-        "Prominent logo placement on conference materials",
-        "10-minute speaking slot in breakout session",
-        "Half-page advertisement in conference program",
-        "12 complimentary registrations",
-        "VIP networking dinner with 2 seats",
-        "Logo on conference bags",
-        "Dedicated social media promotion (3 posts)",
-        "Post-conference attendee list (opt-in)",
-        "Recognition in opening ceremony",
-        "Standard exhibition booth",
-      ],
-    },
-    {
-      tier: "Silver",
-      price: "$10,000 USD",
-      badge: "Limited to 8",
-      color: "#7f8c8d",
-      benefits: [
-        "Logo placement on conference website and program",
-        "Quarter-page advertisement in conference program",
-        "8 complimentary registrations",
-        "Networking dinner with 1 seat",
-        "Social media promotion (2 posts)",
-        "Post-conference attendee list (opt-in)",
-        "Standard exhibition booth",
-        "Name recognition in conference materials",
-      ],
-    },
-    {
-      tier: "Bronze",
-      price: "$5,000 USD",
-      badge: "Open",
-      color: "#cd7f32",
-      benefits: [
-        "Logo placement on conference website",
-        "6 complimentary registrations",
-        "Social media promotion (1 post)",
-        "Name recognition in conference program",
-        "Standard exhibition booth",
-      ],
-    },
-  ];
-
-  // Additional sponsorship opportunities
-  const additionalOpportunities = [
-    {
-      title: "Gala Dinner Sponsor",
-      price: "$8,000 USD",
-      description:
-        "Sponsor the official conference gala dinner, including branding at the venue, speaking remarks, and recognition during the event.",
-      benefits: [
-        "Exclusive naming rights for the gala dinner",
-        "5-minute speaking remarks",
-        "Logo on all gala dinner materials",
-        "Dedicated social media promotion",
-        "8 complimentary tickets to the gala",
-      ],
-    },
-    {
-      title: "Coffee Break Sponsor",
-      price: "$3,500 USD",
-      description:
-        "Sponsor daily coffee breaks with branded napkins and signage at refreshment stations.",
-      benefits: [
-        "Signage at all coffee break stations",
-        "Logo on refreshment napkins",
-        "Recognition in conference program",
-        "Social media acknowledgment",
-        "2 complimentary registrations",
-      ],
-    },
-    {
-      title: "Conference Bag Sponsor",
-      price: "$5,000 USD",
-      description:
-        "Provide branded conference bags distributed to all attendees.",
-      benefits: [
-        "Logo on all conference bags",
-        "Insert material (flyer/brochure) in each bag",
-        "Recognition in conference program",
-        "Social media promotion",
-        "4 complimentary registrations",
-      ],
-    },
-    {
-      title: "Lanyard & Badge Sponsor",
-      price: "$4,000 USD",
-      description:
-        "Sponsor attendee lanyards and badges with prominent branding.",
-      benefits: [
-        "Logo on all attendee lanyards",
-        "Logo on all name badges",
-        "Recognition in conference program",
-        "Social media acknowledgment",
-        "4 complimentary registrations",
-      ],
-    },
-    {
-      title: "Wi-Fi Sponsor",
-      price: "$3,000 USD",
-      description: "Sponsor conference Wi-Fi with branded login portal page.",
-      benefits: [
-        "Branded Wi-Fi login page",
-        "Logo on all conference materials",
-        "Social media acknowledgment",
-        "2 complimentary registrations",
-      ],
-    },
-    {
-      title: "In-Kind Sponsor",
-      price: "Custom",
-      description:
-        "Contribute goods or services (catering, printing, AV equipment, etc.) in exchange for sponsorship benefits.",
-      benefits: [
-        "Custom sponsorship package based on contribution value",
-        "Logo placement on conference materials",
-        "Recognition in program",
-        "Complimentary registrations based on value",
-      ],
-    },
-  ];
-
-  // Why sponsor section
-  const whySponsor = [
-    {
-      icon: "",
-      title: "Network with Decision Makers",
-      description:
-        "Connect with over 500+ attendees including policymakers, researchers, farmers' organizations, and development partners from across Eastern Africa.",
-    },
-    {
-      icon: "",
-      title: "Global Visibility",
-      description:
-        "Showcase your brand to an international audience committed to seed sovereignty, agrobiodiversity, and sustainable agriculture.",
-    },
-    {
-      icon: "",
-      title: "Thought Leadership",
-      description:
-        "Position your organization as a leader in indigenous seed systems and agricultural development.",
-    },
-    {
-      icon: "",
-      title: "Partnership Opportunities",
-      description:
-        "Forge new partnerships with like-minded organizations and stakeholders in the seed sector.",
-    },
-    {
-      icon: "",
-      title: "Market Exposure",
-      description:
-        "Reach key market players and potential clients in the agricultural development space.",
-    },
-    {
-      icon: "",
-      title: "CSR Impact",
-      description:
-        "Demonstrate commitment to sustainable development and indigenous knowledge preservation.",
-    },
-  ];
-
-  // Sponsorship benefits matrix
-  const benefitMatrix = [
-    {
-      benefit: "Logo on Conference Website",
-      platinum: true,
-      gold: true,
-      silver: true,
-      bronze: true,
-    },
-    {
-      benefit: "Logo in Conference Program",
-      platinum: true,
-      gold: true,
-      silver: true,
-      bronze: false,
-    },
-    {
-      benefit: "Logo on Conference Banners",
-      platinum: true,
-      gold: true,
-      silver: false,
-      bronze: false,
-    },
-    {
-      benefit: "Speaking Opportunity",
-      platinum: "Keynote (15 min)",
-      gold: "Breakout (10 min)",
-      silver: false,
-      bronze: false,
-    },
-    {
-      benefit: "Advertisement in Program",
-      platinum: "Full Page",
-      gold: "Half Page",
-      silver: "Quarter Page",
-      bronze: false,
-    },
-    {
-      benefit: "Complimentary Registrations",
-      platinum: "20",
-      gold: "12",
-      silver: "8",
-      bronze: "6",
-    },
-    {
-      benefit: "Exhibition Booth",
-      platinum: "Premium",
-      gold: "Standard",
-      silver: "Standard",
-      bronze: "Standard",
-    },
-    {
-      benefit: "Social Media Promotion",
-      platinum: "5 posts",
-      gold: "3 posts",
-      silver: "2 posts",
-      bronze: "1 post",
-    },
-    {
-      benefit: "VIP Networking Dinner",
-      platinum: "4 seats",
-      gold: "2 seats",
-      silver: "1 seat",
-      bronze: false,
-    },
-    {
-      benefit: "Post-Conference Attendee List",
-      platinum: true,
-      gold: true,
-      silver: true,
-      bronze: false,
-    },
-  ];
+  const [at, setAt] = useState(0);
+  const pkg = packages[at];
 
   return (
     <>
-      <Helmet>
-        <title>Sponsorship Opportunities | EA-ISC 2026</title>
-        <meta
-          name="description"
-          content="Become a sponsor of the 1st Eastern Africa Indigenous Seed Conference 2026. Choose from Platinum, Gold, Silver, or Bronze packages and gain visibility among key stakeholders in seed sovereignty."
-        />
-        <meta
-          name="keywords"
-          content="sponsorship, conference sponsor, seed conference sponsor, EA-ISC sponsorship, platinum sponsor, gold sponsor"
-        />
-        <link
-          rel="canonical"
-          href="https://eaindigenousseedsconference.org/sponsorship"
-        />
-
-        {/* Open Graph */}
-        <meta
-          property="og:title"
-          content="Sponsorship Opportunities | EA-ISC 2026"
-        />
-        <meta
-          property="og:description"
-          content="Support the 1st Eastern Africa Indigenous Seed Conference and gain visibility among key stakeholders in seed sovereignty and agricultural development."
-        />
-        <meta
-          property="og:url"
-          content="https://eaindigenousseedsconference.org/sponsorship"
-        />
-        <meta property="og:type" content="website" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Sponsorship Opportunities | EA-ISC 2026"
-        />
-        <meta
-          name="twitter:description"
-          content="Support the 1st Eastern Africa Indigenous Seed Conference 2026 through sponsorship."
-        />
-      </Helmet>
-
-      <div className="sponsorship-page">
-        {/* Hero Section */}
-        <section
-          className="sponsorship-hero"
-          style={{ backgroundImage: `url(${heroBackground})` }}
+      <PageSeo
+        title="Sponsorship"
+        description="Sponsorship packages of EA-ISC 2026 from Bronze to Platinum, compared side by side, with additional opportunities for partners."
+        keywords="sponsorship, partners, EA-ISC 2026, seed sovereignty, conference sponsor, Nairobi"
+        path="/sponsorship"
+        data={conferenceEvent}
+      />
+      <Page>
+        <PageHero
+          name="Sponsorship"
+          photo={photo}
+          alt="Delegates dancing together in the auditorium"
+          focus="50% 35%"
+          title="Put your name"
+          soft="behind the seed"
+          tag="2026 deadline: 15 August"
+          lead="Partner with us to advance seed sovereignty and indigenous knowledge across Eastern Africa, with a package tailored to your organization's goals."
         >
-          <div className="sponsorship-hero-overlay"></div>
-          <div className="sponsorship-hero-container">
-            <nav
-              className="sponsorship-hero-breadcrumb"
-              aria-label="Breadcrumb"
-            >
-              <a href="/" className="sponsorship-breadcrumb-link">
-                Home
-              </a>
-              <span aria-hidden="true">/</span>
-              <span className="sponsorship-current">Sponsorship</span>
-            </nav>
-            <div className="sponsorship-hero-content">
-              <h1>Sponsorship Opportunities</h1>
-              <p className="sponsorship-hero-description">
-                Partner with us to advance seed sovereignty and indigenous
-                knowledge across Eastern Africa. Choose from flexible
-                sponsorship packages tailored to your organization's goals.
-              </p>
-              <div className="sponsorship-hero-meta">
-                <span className="sponsorship-deadline-badge">
-                  Sponsorship Deadline: <strong>August 15th, 2026</strong>
-                </span>
-                <a href="#sponsorship-contact" className="sponsorship-btn-hero">
-                  Become a Sponsor
-                </a>
-              </div>
-            </div>
+          <Pill href="#packages">Compare the packages</Pill>
+          <Pill tone="clear" href={INQUIRY}>Email the sponsorship team</Pill>
+        </PageHero>
+        <HeldNote>The packages below are those of the 2026 edition.</HeldNote>
+
+        <section className="wrap sec">
+          <Head text="Why" soft="sponsor">
+            Join the premier gathering of seed sector stakeholders in Eastern Africa and position your organization at the forefront of seed sovereignty discussions.
+          </Head>
+          <div className="mosaic mosaic--six">
+            {whySponsor.map((w, i) => (
+              <Rise key={w.title} delay={(i % 3) * 0.08}>
+                <h3>{w.title}</h3>
+                <p>{w.description}</p>
+              </Rise>
+            ))}
           </div>
         </section>
 
-        {/* Why Sponsor Section */}
-        <section className="sponsorship-content-section">
-          <div className="sponsorship-container">
-            <h2 className="sponsorship-text-center">
-              Why Sponsor EA-ISC 2026?
-            </h2>
-            <p className="sponsorship-section-subtitle sponsorship-text-center">
-              Join the premier gathering of seed sector stakeholders in Eastern
-              Africa and position your organization at the forefront of seed
-              sovereignty discussions.
-            </p>
-            <div className="sponsorship-why-sponsor-grid">
-              {whySponsor.map((item, index) => (
-                <div key={index} className="sponsorship-why-sponsor-card">
-                  <div className="sponsorship-why-sponsor-icon">
-                    {item.icon}
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
+        <section className="wrap sec sec--tight" id="packages">
+          <Head text="Four" soft="packages">Choose a level to see everything it includes.</Head>
+          <div className="tiers">
+            <div className="tiers__pick" role="group" aria-label="Sponsorship packages">
+              {packages.map((p, i) => (
+                <button key={p.tier} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
+                  {i === at && <motion.i layoutId="tier" transition={{ type: "spring", stiffness: 320, damping: 34 }} />}
+                  <span>{p.tier}</span>
+                  <strong>{p.price}</strong>
+                  <em>{p.badge}</em>
+                </button>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Sponsorship Packages */}
-        <section className="sponsorship-content-section sponsorship-bg-light">
-          <div className="sponsorship-container">
-            <h2 className="sponsorship-text-center">Sponsorship Packages</h2>
-            <p className="sponsorship-section-subtitle sponsorship-text-center">
-              Choose the package that best aligns with your organization's goals
-              and budget.
-            </p>
-            <div className="sponsorship-packages-grid">
-              {packages.map((pkg, index) => (
-                <div
-                  key={index}
-                  className={`sponsorship-package-card sponsorship-package-${pkg.tier.toLowerCase()}`}
-                >
-                  <div className="sponsorship-package-header">
-                    <h3>{pkg.tier}</h3>
-                    <div className="sponsorship-package-price">{pkg.price}</div>
-                    <span className="sponsorship-package-badge">
-                      {pkg.badge}
-                    </span>
-                  </div>
-                  <div className="sponsorship-package-body">
-                    <ul className="sponsorship-package-benefits">
-                      {pkg.benefits.map((benefit, idx) => (
-                        <li key={idx}>
-                          <span className="sponsorship-check">✓</span> {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="sponsorship-package-footer">
-                    <a
-                      href="#sponsorship-contact"
-                      className="sponsorship-btn-package"
-                    >
-                      Inquire Now
-                    </a>
-                  </div>
-                </div>
-              ))}
+            <div className="tiers__what" aria-live="polite">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={pkg.tier} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.28 }}>
+                  <h3>{pkg.tier}</h3>
+                  <Ticks items={pkg.benefits} two />
+                  <Pill tone="green" href={INQUIRY}>Ask about {pkg.tier}</Pill>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </section>
 
-        {/* Benefits Comparison Matrix */}
-        <section className="sponsorship-content-section">
-          <div className="sponsorship-container">
-            <h2 className="sponsorship-text-center">Benefits at a Glance</h2>
-            <p className="sponsorship-section-subtitle sponsorship-text-center">
-              Compare sponsorship benefits across all tiers
-            </p>
-            <div className="sponsorship-matrix-wrapper">
-              <table className="sponsorship-benefits-matrix">
-                <thead>
-                  <tr>
-                    <th>Benefit</th>
-                    <th>Platinum</th>
-                    <th>Gold</th>
-                    <th>Silver</th>
-                    <th>Bronze</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {benefitMatrix.map((row, index) => (
-                    <tr key={index}>
-                      <td className="sponsorship-benefit-name">
-                        {row.benefit}
-                      </td>
-                      <td className="sponsorship-benefit-value sponsorship-platinum">
-                        {row.platinum === true
-                          ? "✓"
-                          : row.platinum === false
-                            ? "—"
-                            : row.platinum}
-                      </td>
-                      <td className="sponsorship-benefit-value sponsorship-gold">
-                        {row.gold === true
-                          ? "✓"
-                          : row.gold === false
-                            ? "—"
-                            : row.gold}
-                      </td>
-                      <td className="sponsorship-benefit-value sponsorship-silver">
-                        {row.silver === true
-                          ? "✓"
-                          : row.silver === false
-                            ? "—"
-                            : row.silver}
-                      </td>
-                      <td className="sponsorship-benefit-value sponsorship-bronze">
-                        {row.bronze === true
-                          ? "✓"
-                          : row.bronze === false
-                            ? "—"
-                            : row.bronze}
-                      </td>
-                    </tr>
+        <section className="wrap sec sec--tight">
+          <Head text="Side" soft="by side" />
+          <Rise className="table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Benefit</th>
+                  {packages.map((p, i) => (
+                    <th scope="col" key={p.tier} className={i === at ? "is-on" : ""}>
+                      <button type="button" onClick={() => setAt(i)}>{p.tier}</button>
+                    </th>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Additional Opportunities */}
-        <section className="sponsorship-content-section sponsorship-bg-light">
-          <div className="sponsorship-container">
-            <h2 className="sponsorship-text-center">
-              Additional Sponsorship Opportunities
-            </h2>
-            <p className="sponsorship-section-subtitle sponsorship-text-center">
-              Customize your sponsorship with these add-on opportunities
-            </p>
-            <div className="sponsorship-opportunities-grid">
-              {additionalOpportunities.map((opp, index) => (
-                <div key={index} className="sponsorship-opportunity-card">
-                  <h3>{opp.title}</h3>
-                  <div className="sponsorship-opportunity-price">
-                    {opp.price}
-                  </div>
-                  <p className="sponsorship-opportunity-description">
-                    {opp.description}
-                  </p>
-                  <ul className="sponsorship-opportunity-benefits">
-                    {opp.benefits.map((benefit, idx) => (
-                      <li key={idx}>
-                        <span className="sponsorship-check">✓</span> {benefit}
-                      </li>
+                </tr>
+              </thead>
+              <tbody>
+                {benefitMatrix.map((r) => (
+                  <tr key={r.benefit}>
+                    <th scope="row">{r.benefit}</th>
+                    {tiers.map((t, i) => (
+                      <td key={t} className={i === at ? "is-on" : ""}>{show(r[t])}</td>
                     ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Rise>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="sponsorship-content-section">
-          <div className="sponsorship-container">
-            <h2 className="sponsorship-text-center">What Our Sponsors Say</h2>
-            <div className="sponsorship-testimonials-grid">
-              <div className="sponsorship-testimonial-card">
-                <div className="sponsorship-testimonial-quote">"</div>
-                <p className="sponsorship-testimonial-text">
-                  Sponsoring this conference gave us unprecedented access to key
-                  stakeholders in the seed sector. The visibility and networking
-                  opportunities exceeded our expectations.
-                </p>
-                <div className="sponsorship-testimonial-author">
-                  <strong>Mwangi</strong>
-                  <span>Director</span>
-                </div>
-              </div>
-              <div className="sponsorship-testimonial-card">
-                <div className="sponsorship-testimonial-quote">"</div>
-                <p className="sponsorship-testimonial-text">
-                  The conference provided an excellent platform to showcase our
-                  commitment to sustainable agriculture. Highly recommended for
-                  organizations serious about seed sovereignty.
-                </p>
-                <div className="sponsorship-testimonial-author">
-                  <strong>Omondi</strong>
-                  <span>Director</span>
-                </div>
-              </div>
-              <div className="sponsorship-testimonial-card">
-                <div className="sponsorship-testimonial-quote">"</div>
-                <p className="sponsorship-testimonial-text">
-                  As a first-time sponsor, we were impressed by the
-                  professionalism and reach of this event. The ROI has been
-                  tremendous for our organization.
-                </p>
-                <div className="sponsorship-testimonial-author">
-                  <strong>Sarah</strong>
-                  <span>Partnerships Lead</span>
-                </div>
-              </div>
-            </div>
+        <section className="sec sec--tight">
+          <div className="wrap">
+            <Head text="More ways" soft="to take part">Smaller sponsorships that can stand alone or be added to a package.</Head>
           </div>
+          <ul className="reel" tabIndex={0} aria-label="Additional sponsorship opportunities">
+            {additionalOpportunities.map((o) => (
+              <li key={o.title}>
+                <h3>{o.title}</h3>
+                <strong>{o.price}</strong>
+                <p>{o.description}</p>
+                <Ticks items={o.benefits} />
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* Contact Section */}
-        <section
-          id="sponsorship-contact"
-          className="sponsorship-contact-section"
+        <Closing
+          text={EVENT_HELD ? "Sponsor" : "Become"}
+          soft={EVENT_HELD ? "the next one" : "a sponsor"}
+          actions={
+            <>
+              <Pill href={INQUIRY}>Send an inquiry</Pill>
+              <Pill tone="clear" href={PHONE_HREF}>Call {PHONE}</Pill>
+            </>
+          }
         >
-          <div className="sponsorship-container">
-            <div className="sponsorship-contact-box">
-              <h2 className="sponsorship-text-center">
-                Ready to Become a Sponsor?
-              </h2>
-              <p className="sponsorship-contact-text">
-                Contact our sponsorship team to discuss customized packages,
-                invoice requests, or any questions about sponsorship
-                opportunities.
-              </p>
-              <div className="sponsorship-contact-details">
-                <div className="sponsorship-contact-item">
-                  <span className="sponsorship-contact-label">Email:</span>
-                  <a
-                    href="mailto:sponsorship@eaindigenousseedconference.org"
-                    className="sponsorship-contact-value"
-                  >
-                    sponsorship@eaindigenousseedconference.org
-                  </a>
-                </div>
-                <div className="sponsorship-contact-item">
-                  <span className="sponsorship-contact-label">Phone:</span>
-                  <a
-                    href="tel:+254123456789"
-                    className="sponsorship-contact-value"
-                  >
-                    +254 12 451 777
-                  </a>
-                </div>
-                <div className="sponsorship-contact-item">
-                  <span className="sponsorship-contact-label">
-                    Response Time:
-                  </span>
-                  <span className="sponsorship-contact-value">
-                    Within 24 hours
-                  </span>
-                </div>
-              </div>
-              <div className="sponsorship-contact-buttons">
-                <a
-                  href="mailto:sponsorship@eaindigenousseedconference.org?subject=Sponsorship%20Inquiry%20-%20EA-ISC%202026"
-                  className="sponsorship-btn-primary-large"
-                >
-                  Send Inquiry
-                </a>
-                <a href="/contact" className="sponsorship-btn-secondary-large">
-                  Contact Us
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+          Contact our sponsorship team to discuss customized packages, invoice requests, or any questions about sponsorship opportunities. We respond within 24 hours.
+        </Closing>
+      </Page>
     </>
   );
 };

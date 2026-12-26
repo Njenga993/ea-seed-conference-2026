@@ -43,5 +43,5 @@ User-agent: *
 Crawl-delay: 2
 
 # Sitemap location
-Sitemap: https://eaindigenousseedsconference.org/sitemap.xml
-Host: https://eaindigenousseedsconference.org
+Sitemap: https://eaindigenousseedconference.org/sitemap.xml
+Host: https://eaindigenousseedconference.org

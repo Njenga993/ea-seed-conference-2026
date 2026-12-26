@@ -1,264 +1,132 @@
 // pages/HowToSubmitAbstractPage.tsx
-import { Helmet } from "react-helmet-async";
-import "../styles/HowToSubmitAbstractPage.css";
+import PageSeo from "../components/page/PageSeo";
+import { Closing, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
+import { Pill, Rise } from "../components/ui/Motion";
+import { EVENT_HELD } from "../data/edition";
+import photo from "../assets/pages/seed-boxes.webp";
 
-import heroBackground from "../assets/_MG_0937.webp";
+const FARMER_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc33-NGOCKxuN1AOT99gOs4wfsy3EKLuIP8TINPM7r-ZMorHg/viewform";
+const ACADEMIA_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdurrPpJVew14dZJNb23D90XSA5r_BzJiU3PUmT8kAx848aqQ/viewform?usp=publish-editor";
+const EMAIL = "abstracts@eaindigenousseedconference.org";
 
-// ============================================================
-// CONSTANTS
-// ============================================================
-
-const FARMER_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSc33-NGOCKxuN1AOT99gOs4wfsy3EKLuIP8TINPM7r-ZMorHg/viewform";
-
-const ACADEMIA_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSdurrPpJVew14dZJNb23D90XSA5r_BzJiU3PUmT8kAx848aqQ/viewform?usp=publish-editor";
-
-// Flip this back to false if a late-submission window ever opens.
+// Flip this back to false if a submission window opens again.
 const SUBMISSIONS_CLOSED = true;
 
-// ============================================================
-// COMPONENT
-// ============================================================
+const paths = [
+  { title: "Academia, students, practitioners and researchers", text: "For researchers, academics, students, and practitioners submitting formal abstracts aligned with conference themes.", form: ACADEMIA_FORM, tone: "green" },
+  { title: "Farmers and seed custodians", text: "For farmers and seed custodians sharing practical experiences, traditional knowledge, and on-the-ground insights.", form: FARMER_FORM, tone: "gold" },
+];
 
-const HowToSubmitAbstractPage = () => {
-  const handleCardClick = (type: "academia" | "farmer") => {
-    if (SUBMISSIONS_CLOSED) return;
-    window.open(type === "academia" ? ACADEMIA_FORM_URL : FARMER_FORM_URL, "_blank", "noopener,noreferrer");
-  };
+const rules = [
+  { title: "Structure", items: ["Title (maximum 200 characters)", "Background and objectives", "Methods", "Results and findings", "Conclusions and recommendations", "Keywords (3–5)"] },
+  { title: "Word count", items: ["Minimum: 50 words", "Maximum: 500 words", "Recommended: 300–400 words", "Title: separate field (max 200 characters)", "Co-authors listed separately"] },
+  { title: "Selection criteria", items: ["Relevance to conference themes", "Originality and significance", "Methodological rigor", "Clarity of presentation", "Contribution to seed sovereignty"] },
+];
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "How to Submit an Abstract for the 1st Eastern Africa Indigenous Seed Conference 2026",
-    description: "Step-by-step guide for submitting abstracts to the EA-ISC 2026 conference.",
-    totalTime: "PT20M",
-  };
+const themes = [
+  { title: "Farmer-Managed Seed Systems in Practice", text: "Indigenous practices, community seed banking, participatory research, and livestock conservation" },
+  { title: "Seeds, Climate Change and Resilience", text: "Climate adaptation, emergency seed response, and resilient livelihoods" },
+  { title: "Gender Equity and Social Inclusion", text: "Women and youth leadership, intergenerational knowledge, and seed literacy" },
+  { title: "Market Innovations", text: "Seed enterprises, local markets, indigenous foods, and value addition" },
+  { title: "Data Sovereignty and Trends", text: "Digital rights, traditional knowledge protection, and biopiracy prevention" },
+  { title: "Policy Solutions for Seed Sovereignty", text: "Farmers' rights, policy frameworks, and regional advocacy" },
+];
 
-  return (
-    <>
-      <Helmet>
-        <title>Submit an Abstract | EA-ISC 2026</title>
-        <meta name="description" content="Submit your abstract for the 1st Eastern Africa Indigenous Seed Conference 2026." />
-        <link rel="canonical" href="https://eaindigenousseedconference.org/how-to-submit-an-abstract" />
-        <meta property="og:title" content="Submit an Abstract | EA-ISC 2026" />
-        <meta property="og:description" content="Submit your abstract to EA-ISC 2026." />
-        <meta property="og:url" content="https://eaindigenousseedconference.org/how-to-submit-an-abstract" />
-        <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      </Helmet>
-
-      <div className="submit-abstract-page">
-        {/* ── Hero ── */}
-        <section className="submit-hero" style={{ backgroundImage: `url(${heroBackground})` }}>
-          <div className="hero-overlay" />
-          <div className="hero-container">
-            <nav className="hero-breadcrumb" aria-label="Breadcrumb">
-              <a href="/" className="breadcrumb-link">Home</a>
-              <span aria-hidden="true">/</span>
-              <span className="current">Submit an Abstract</span>
-            </nav>
-            <div className="hero-content">
-              <h1>Submit Your Abstract</h1>
-              <p className="hero-description">
-                {SUBMISSIONS_CLOSED
-                  ? "Abstract submissions for EA-ISC 2026 are now closed. Thank you to everyone who submitted."
-                  : "Choose your submission path below. We welcome contributions from academia, researchers, practitioners, and farmers."}
-              </p>
-              <div className="hero-meta">
-                {SUBMISSIONS_CLOSED ? (
-                  <span className="deadline-badge deadline-badge-closed">
-                    Submissions Closed — Deadline was <strong>August 31st, 2026</strong>
-                  </span>
-                ) : (
-                  <span className="deadline-badge">
-                    Abstract Deadline: <strong>August 31st, 2026</strong>
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Selection Cards ── */}
-        <section className="content-section">
-          <div className="container narrow">
-            <h2 className="text-center">Select Your Submission Type</h2>
-
-            {SUBMISSIONS_CLOSED ? (
-              <div className="submissions-closed-banner" role="status">
-                <div className="submissions-closed-icon" aria-hidden="true">✕</div>
-                <h3>Abstract Submissions Are Closed</h3>
-                <p>
-                  The submission deadline of <strong>August 31st, 2026</strong> has passed and we are
-                  no longer accepting new abstracts. If you have questions about a submission you
-                  already made, please contact the abstracts team below.
-                </p>
-              </div>
-            ) : (
-              <p className="section-subtitle text-center">
-                Choose the option that best describes you to begin your submission. You will be redirected to a Google Form.
-              </p>
-            )}
-
-            <div className="selection-cards">
-              <div
-                className={`selection-card ${SUBMISSIONS_CLOSED ? "disabled" : ""}`}
-                onClick={() => handleCardClick("academia")}
-                role="button"
-                tabIndex={SUBMISSIONS_CLOSED ? -1 : 0}
-                aria-disabled={SUBMISSIONS_CLOSED}
-                onKeyDown={(e) => {
-                  if (SUBMISSIONS_CLOSED) return;
-                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCardClick("academia"); }
-                }}
-                aria-label={
-                  SUBMISSIONS_CLOSED
-                    ? "Academia submissions are closed"
-                    : "Open Academia, Students, Practitioners and Researchers submission form"
-                }
-              >
-                <div className="selection-card-icon"></div>
-                <h3>Academia, Students, Practitioners & Researchers</h3>
-                <p>For researchers, academics, students, and practitioners submitting formal abstracts aligned with conference themes.</p>
-                <span className="selection-card-badge">
-                  {SUBMISSIONS_CLOSED ? "Closed" : "Academia Submission"}
-                </span>
-              </div>
-              <div
-                className={`selection-card ${SUBMISSIONS_CLOSED ? "disabled" : ""}`}
-                onClick={() => handleCardClick("farmer")}
-                role="button"
-                tabIndex={SUBMISSIONS_CLOSED ? -1 : 0}
-                aria-disabled={SUBMISSIONS_CLOSED}
-                onKeyDown={(e) => {
-                  if (SUBMISSIONS_CLOSED) return;
-                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCardClick("farmer"); }
-                }}
-                aria-label={
-                  SUBMISSIONS_CLOSED
-                    ? "Farmer submissions are closed"
-                    : "Open Farmers and Seed Custodians submission form"
-                }
-              >
-                <div className="selection-card-icon"></div>
-                <h3>Farmers & Seed Custodians</h3>
-                <p>For farmers and Seed Custodians sharing practical experiences, traditional knowledge, and on-the-ground insights.</p>
-                <span className={`selection-card-badge ${SUBMISSIONS_CLOSED ? "" : "farmer-badge"}`}>
-                  {SUBMISSIONS_CLOSED ? "Closed" : "Farmers Submission"}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Abstract Requirements ── */}
-        <section className="content-section bg-light">
-          <div className="container">
-            <h2 className="text-center">Abstract Requirements</h2>
-            <div className="requirements-grid">
-              <div className="requirement-card">
-                <h3>Structure</h3>
-                <ul>
-                  <li>Title (maximum 200 characters)</li>
-                  <li>Background and objectives</li>
-                  <li>Methods</li>
-                  <li>Results and findings</li>
-                  <li>Conclusions and recommendations</li>
-                  <li>Keywords (3–5)</li>
-                </ul>
-              </div>
-              <div className="requirement-card">
-                <h3>Word Count</h3>
-                <ul>
-                  <li>Minimum: 50 words</li>
-                  <li>Maximum: 500 words</li>
-                  <li>Recommended: 300–400 words</li>
-                  <li>Title: separate field (max 200 characters)</li>
-                  <li>Co-authors listed separately</li>
-                </ul>
-              </div>
-              <div className="requirement-card">
-                <h3>Selection Criteria</h3>
-                <ul>
-                  <li>Relevance to conference themes</li>
-                  <li>Originality and significance</li>
-                  <li>Methodological rigor</li>
-                  <li>Clarity of presentation</li>
-                  <li>Contribution to seed sovereignty</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Conference Themes ── */}
-        <section className="content-section">
-          <div className="container">
-            <h2 className="text-center">Conference Themes</h2>
-            <p className="section-subtitle text-center">Select the theme that best aligns with your submission:</p>
-            <div className="themes-reference">
-              {[
-                { n: "01", title: "Farmer-Managed Seed Systems in Practice", desc: "Indigenous practices, community seed banking, participatory research, and livestock conservation" },
-                { n: "02", title: "Seeds, Climate Change and Resilience", desc: "Climate adaptation, emergency seed response, and resilient livelihoods" },
-                { n: "03", title: "Gender Equity and Social Inclusion", desc: "Women and youth leadership, intergenerational knowledge, and seed literacy" },
-                { n: "04", title: "Market Innovations", desc: "Seed enterprises, local markets, indigenous foods, and value addition" },
-                { n: "05", title: "Data Sovereignty and Trends", desc: "Digital rights, traditional knowledge protection, and biopiracy prevention" },
-                { n: "06", title: "Policy Solutions for Seed Sovereignty", desc: "Farmers' rights, policy frameworks, and regional advocacy" },
-              ].map(({ n, title, desc }) => (
-                <div className="theme-ref-item" key={n}>
-                  <span className="theme-ref-number">{n}</span>
-                  <div className="theme-ref-content">
-                    <h4>{title}</h4>
-                    <p>{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Important Dates ── 
-        <section className="content-section bg-light">
-          <div className="container narrow">
-            <div className="dates-box">
-              <h2 className="text-center">Important Dates</h2>
-              <div className="dates-list">
-                {[
-                  ["Abstract Submission Deadline:", "August 31st, 2026"],
-                  ["Notification of Acceptance:", "September 30th, 2026"],
-                  ["Early Registration Deadline:", "September 30th, 2026"],
-                  ["Conference Dates:", "November 17–20, 2026"],
-                ].map(([label, value]) => (
-                  <div className="date-item" key={label}>
-                    <span className="date-label">{label}</span>
-                    <span className="date-value">{value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>*/}
-
-        {/* ── CTA ── */}
-        <section className="cta-section">
-          <div className="cta-pattern-overlay" />
-          <div className="container">
-            <h2>Need Assistance?</h2>
-            <p className="cta-text">
-              {SUBMISSIONS_CLOSED
-                ? "If you have questions about a submission you already made, please contact our abstracts team."
-                : "If you have questions about the submission process, please contact our abstracts team."}
-            </p>
-            <div className="cta-buttons">
-              <a href="mailto:abstracts@eaindigenousseedconference.org" className="btn btn-primary">Email the Abstracts Team</a>
-              <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="btn btn-secondary">Back to Top</a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </>
-  );
+const howTo = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to submit an abstract for the 1st Eastern Africa Indigenous Seed Conference 2026",
+  description: "What an EA-ISC 2026 abstract needed: structure, word count, selection criteria and themes.",
+  totalTime: "PT20M",
 };
+
+const HowToSubmitAbstractPage = () => (
+  <>
+    <PageSeo
+      title="Abstracts"
+      description="Abstract submission for EA-ISC 2026: the two submission paths, structure, word count, selection criteria and conference themes."
+      keywords="abstracts, call for papers, indigenous seeds research, seed sovereignty, EA-ISC 2026"
+      path="/how-to-submit-abstract"
+      data={howTo}
+    />
+    <Page>
+      <PageHero
+        name="Abstracts"
+        photo={photo}
+        alt="Boxes of seed laid out in rows, beside maize and jars of moringa"
+        focus="50% 70%"
+        title="What the hall"
+        soft="wanted to know"
+        tag={SUBMISSIONS_CLOSED ? "Closed on 31 August 2026" : "Deadline: 31 August 2026"}
+        lead={
+          SUBMISSIONS_CLOSED
+            ? "Abstract submissions for EA-ISC 2026 are now closed. Thank you to everyone who submitted."
+            : "Choose your submission path below. We welcome contributions from academia, researchers, practitioners, and farmers."
+        }
+      >
+        <Pill href="#requirements">See what an abstract needs</Pill>
+      </PageHero>
+      <HeldNote>The guidelines below are those of the 2026 call.</HeldNote>
+
+      <section className="wrap sec">
+        <Head text="Two ways" soft="in">
+          {SUBMISSIONS_CLOSED
+            ? "Formal papers and lived experience were given a path each. If you have a question about an abstract you already sent, write to the abstracts team."
+            : "Choose the option that best describes you. Each opens a Google Form."}
+        </Head>
+        <div className="paths">
+          {paths.map((p, i) => (
+            <Rise key={p.title} className={`path path--${p.tone}`} delay={i * 0.1}>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              {SUBMISSIONS_CLOSED ? <span className="shut">Closed</span> : <Pill tone={p.tone === "green" ? "gold" : "green"} href={p.form} blank>Submit an abstract</Pill>}
+            </Rise>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec sec--tight" id="requirements">
+        <Head text="What an abstract" soft="needs" />
+        <div className="trio">
+          {rules.map((r, i) => (
+            <Rise key={r.title} delay={i * 0.1}>
+              <h3>{r.title}</h3>
+              <Ticks items={r.items} />
+            </Rise>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec sec--tight">
+        <Head text="Conference" soft="themes">Each abstract was matched to the theme it fits best.</Head>
+        <ul className="rows">
+          {themes.map((t, i) => (
+            <li key={t.title}>
+              <Rise delay={(i % 2) * 0.08}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </Rise>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Closing
+        text="Need"
+        soft="assistance?"
+        actions={
+          <>
+            <Pill href={`mailto:${EMAIL}`}>Email the abstracts team</Pill>
+            {EVENT_HELD && <Pill tone="clear" to="/livestream">Watch the presentations</Pill>}
+          </>
+        }
+      >
+        {SUBMISSIONS_CLOSED
+          ? "If you have questions about a submission you already made, please contact our abstracts team."
+          : "If you have questions about the submission process, please contact our abstracts team."}
+      </Closing>
+    </Page>
+  </>
+);
 
 export default HowToSubmitAbstractPage;

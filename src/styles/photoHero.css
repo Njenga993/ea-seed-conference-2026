@@ -1,0 +1,77 @@
+/* ===== Full-width photo hero with the ring of seeds ===== */
+.ph { position: relative; background: var(--leaf); color: #fff; overflow: hidden; }
+.ph :focus-visible { outline-color: #fff; }
+.ph__view {
+  --vh: max(700px, 100svh);
+  --tx: 0.69; /* where the ring sits across the screen */
+  --ty: 0.55;
+  position: relative;
+  height: var(--vh);
+  overflow: hidden;
+}
+/* The stage is the whole photo, just big enough to cover the screen. Because the ring
+   is placed on the stage, it stays on the same spot of the photo at every screen size. */
+.ph__stage {
+  --w: max(100vw, calc(var(--vh) * var(--ar)));
+  --h: calc(var(--w) / var(--ar));
+  position: absolute;
+  left: clamp(100vw - var(--w), var(--tx) * 100vw - var(--fx) * var(--w), 0px);
+  top: clamp(var(--vh) - var(--h), var(--ty) * var(--vh) - var(--fy) * var(--h), 0px);
+  width: var(--w);
+  height: var(--h);
+}
+.ph__stage img { display: block; width: 100%; height: 100%; }
+.ph__clear, .ph__ring {
+  position: absolute;
+  left: calc(var(--fx) * 100%);
+  top: calc(var(--fy) * 100%);
+  translate: -50% -50%;
+}
+/* Clear inside the circle, one flat green tint everywhere else. */
+.ph__clear {
+  width: calc(var(--r) * 2 * var(--h));
+  height: calc(var(--r) * 2 * var(--h));
+  border-radius: 50%;
+  box-shadow: 0 0 0 300vmax rgb(13 45 30 / 0.7);
+}
+.ph__ring {
+  width: calc(var(--r) * 2.86 * var(--h));
+  height: calc(var(--r) * 2.86 * var(--h));
+  animation: ph-turn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* The ring turns into place once, on arrival. */
+@keyframes ph-turn {
+  from { transform: rotate(-60deg) scale(1.25); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.ph__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: calc(var(--site-nav) + 16px) var(--site-gutter) 40px;
+  pointer-events: none;
+}
+.ph__text > div { width: min(46%, 600px); pointer-events: auto; }
+.ph h1 {
+  font-size: clamp(3rem, min(6.4vw, 12.5vh), 6.75rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.ph__lead { max-width: 34ch; margin-top: 26px; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.38; }
+.ph__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
+.ea a.ph__link { font-weight: 700; font-size: 1.1875rem; padding-block: 10px; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ea a.ph__link:hover { text-decoration-color: transparent; }
+
+@media (max-width: 760px) {
+  .ph__view { --vh: max(400px, 58svh); --tx: 0.5; --ty: 0.56; }
+  .ph__text { position: static; padding: 28px var(--site-gutter) 48px; }
+  .ph__text > div { width: auto; }
+  .ph h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .ph__actions .ea-btn { flex: 1 1 200px; }
+}

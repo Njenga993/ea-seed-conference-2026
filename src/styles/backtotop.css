@@ -11,7 +11,6 @@
   gap: 8px;
   padding: 12px 20px;
 
-  background: var(--color-primary);
   color: white;
   border: none;
   border-radius: 40px;
@@ -23,12 +22,11 @@
   box-shadow: var(--shadow-lg);
   transition: var(--transition);
 
-  backdrop-filter: blur(8px);
-  background: rgba(30, 58, 95, 0.95);
+  background: var(--leaf);
 }
 
 .back-to-top:hover {
-  background: var(--color-primary-dark);
+  background: var(--leaf-dark);
   transform: translateY(-3px);
   box-shadow: var(--shadow-xl);
 }

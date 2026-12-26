@@ -1,0 +1,3 @@
+.seed-canvas { display: block; width: 100%; height: 100%; background: #fff; touch-action: pan-y; }
+.seed-canvas--cover { object-fit: cover; }
+.seed-canvas--contain { object-fit: contain; }

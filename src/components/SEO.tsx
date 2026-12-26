@@ -18,7 +18,7 @@ const SEO = ({
   description, 
   keywords = "indigenous seeds, seed sovereignty, Eastern Africa, conference 2026, farmer-managed seed systems, agricultural biodiversity, climate resilience",
   image = "../assets/maize.webp",
-  url = "https://eaindigenousseedsconference.org",
+  url = "https://eaindigenousseedconference.org",
   type = "website",
   publishedTime,
   modifiedTime,
@@ -27,7 +27,7 @@ const SEO = ({
   
   const siteTitle = "EA-ISC 2026";
   const fullTitle = `${title} | ${siteTitle}`;
-  const siteUrl = "https://eaindigenousseedsconference.org";
+  const siteUrl = "https://eaindigenousseedconference.org";
   const fullUrl = `${siteUrl}${url}`;
   const twitterHandle = "@EAISC2026";
 
