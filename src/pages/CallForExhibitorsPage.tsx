@@ -1,12 +1,13 @@
 // pages/CallForExhibitorsPage.tsx
 import { useState } from "react";
-import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Fold, Head, HeldNote, Numbers, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Drift, Pill, Rise, ScrollText } from "../components/ui/Motion";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/pages/custodian-wide.webp";
 import kunde from "../assets/event/white-kunde.webp";
 import visitors from "../assets/event/exhibition-visitors.webp";
+import { PATHS } from "../data/paths";
 
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeDE4fsJ0gYg0fTU2DTacRym98RoceBscTIc_i3wWweUT03CA/viewform";
 const EMAIL = "exhibits@eaindigenousseedconference.org";
@@ -64,13 +65,7 @@ const CallForExhibitorsPage = () => {
   const [open, setOpen] = useState<string | null>(faqs[0].q);
   return (
     <>
-      <PageSeo
-        title="Exhibitors"
-        description="Exhibiting at the 1st Eastern Africa Indigenous Seed Conference: who exhibits, what a booth includes, the fee and what exhibitors gain."
-        keywords="exhibitors, exhibition booth, EA-ISC 2026, indigenous seeds, seed fair, Nairobi"
-        path="/call-for-exhibitors"
-        data={conferenceEvent}
-      />
+      <SEO page="exhibitors" />
       <Page>
         <PageHero
           name="Exhibitors"
@@ -119,7 +114,7 @@ const CallForExhibitorsPage = () => {
               <p>Exhibition fee</p>
               <strong><small>USD</small> 500</strong>
               <p>Per exhibitor, all 4 conference days. One simple, all-inclusive rate for all exhibitors.</p>
-              {EVENT_HELD ? <Pill tone="green" to="/contact">Ask about the next one</Pill> : <Pill tone="green" href={FORM} blank>Register now</Pill>}
+              {EVENT_HELD ? <Pill tone="green" to={PATHS.contact}>Ask about the next one</Pill> : <Pill tone="green" href={FORM} blank>Register now</Pill>}
             </div>
             <div className="price__list">
               <h2>What a booth includes</h2>
@@ -182,7 +177,7 @@ const CallForExhibitorsPage = () => {
           soft="seeds"
           actions={
             <>
-              {EVENT_HELD ? <Pill to="/contact">Ask about the next one</Pill> : <Pill href={FORM} blank>Register now</Pill>}
+              {EVENT_HELD ? <Pill to={PATHS.contact}>Ask about the next one</Pill> : <Pill href={FORM} blank>Register now</Pill>}
               <Pill tone="clear" href={`mailto:${EMAIL}`}>Email the exhibition team</Pill>
             </>
           }

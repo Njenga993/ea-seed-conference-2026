@@ -8,6 +8,7 @@ import { EMAIL, PHONE, PHONE_HREF } from "../data/contact";
 import { delegateLinks, mainLinks } from "../data/siteLinks";
 import logo from "../assets/brand/logo-wide-green.svg";
 import "../styles/siteNav.css";
+import { PATHS } from "../data/paths";
 
 const Navbar = () => {
   const { pathname } = useLocation();
@@ -60,7 +61,7 @@ const Navbar = () => {
         onFocus={() => setHidden(false)}
       >
         <div className="nav__bar">
-          <Link to="/" className="nav__brand" onClick={close}>
+          <Link to={PATHS.home} className="nav__brand" onClick={close}>
             <img src={logo} alt="Eastern Africa Indigenous Seed Conference, home" width="306" height="68" />
           </Link>
 
@@ -94,7 +95,7 @@ const Navbar = () => {
           </nav>
 
           <div className="nav__cta">
-            <Pill to="/livestream" tone="green" onClick={close}>Watch</Pill>
+            <Pill to={PATHS.programme} tone="green" onClick={close}>Watch</Pill>
           </div>
           <button type="button" className={`nav__toggle ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="nav-phone" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
             <i /><i />

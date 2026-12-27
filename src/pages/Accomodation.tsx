@@ -1,13 +1,14 @@
 // pages/Accomodation.tsx
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, HeldNote, Page, PageHero } from "../components/page/PageParts";
 import { Pill } from "../components/ui/Motion";
 import { ACCOMMODATIONS } from "../data/lodging";
 import type { AccommodationEntry } from "../data/lodging";
 import { EMAIL } from "../data/contact";
 import photo from "../assets/pages/greeting.webp";
+import { PATHS } from "../data/paths";
 
 const stayData = {
   "@context": "https://schema.org",
@@ -60,13 +61,7 @@ const AccommodationPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="Accommodation"
-        description={`${ACCOMMODATIONS.length} guest houses, retreat centres and hotels near the Catholic University of Eastern Africa, Nairobi, with room types, rates and contacts.`}
-        keywords="accommodation, hotels near CUEA, Karen Nairobi, guest houses, EA-ISC 2026"
-        path="/accommodation"
-        data={stayData}
-      />
+      <SEO page="accommodation" data={stayData} />
       <Page>
         <PageHero
           name="Accommodation"
@@ -127,7 +122,7 @@ const AccommodationPage = () => {
           actions={
             <>
               <Pill href={`mailto:${EMAIL}`}>Email the secretariat</Pill>
-              <Pill tone="clear" to="/logistics">Travel and arrival</Pill>
+              <Pill tone="clear" to={PATHS.logistics}>Travel and arrival</Pill>
             </>
           }
         >

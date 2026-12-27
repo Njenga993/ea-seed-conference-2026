@@ -5,6 +5,7 @@ import { Pill, Title } from "../ui/Motion";
 import day1 from "../../assets/event/auditorium.webp";
 import day2 from "../../assets/event/delegates-listening.webp";
 import day3 from "../../assets/event/hero-dancing.webp";
+import { PATHS } from "../../data/paths";
 
 // Same main hall links as pages/LiveStreamPage.tsx.
 const days = [
@@ -121,7 +122,7 @@ const HomeSessions = () => {
           </AnimatePresence>
           <div className="watch__links">
             <p>Four halls were streamed over three days of talks and side events.</p>
-            <Pill to="/livestream">Find a session</Pill>
+            <Pill to={PATHS.programme}>Find a session</Pill>
             <a href={`https://www.youtube.com/live/${d.video}`} target="_blank" rel="noopener noreferrer">
               Open {d.day} on YouTube
             </a>

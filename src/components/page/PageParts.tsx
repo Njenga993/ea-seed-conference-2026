@@ -7,6 +7,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, use
 import { Count, GrowingMark, Rise, Title } from "../ui/Motion";
 import { EVENT_HELD } from "../../data/edition";
 import "../../styles/pages.css";
+import { PATHS } from "../../data/paths";
 
 const EASE = [0.2, 0.75, 0.2, 1] as const;
 const SEED = "M0 -26.7C12.5 -19.1 17.1 -7.7 17.1 2.8C17.1 15.1 9.5 22.7 0 22.7C-9.5 22.7 -17.1 15.1 -17.1 2.8C-17.1 -7.7 -12.5 -19.1 0 -26.7Z";
@@ -23,6 +24,7 @@ export const Page = ({ children, className = "" }: { children: ReactNode; classN
 
 interface HeroProps {
   name: string; // shown in the breadcrumb
+  parent?: { to: string; label: string }; // the page above this one
   photo?: string;
   alt?: string;
   focus?: string; // object-position of the photo
@@ -37,7 +39,7 @@ interface HeroProps {
 }
 
 /** Full-width opening. The photo opens through a seed; without a photo it is a plain green panel. */
-export const PageHero = ({ name, photo, alt = "", focus = "50% 50%", title, soft, lead, tag, tall, narrow, children, card }: HeroProps) => {
+export const PageHero = ({ name, parent, photo, alt = "", focus = "50% 50%", title, soft, lead, tag, tall, narrow, children, card }: HeroProps) => {
   const root = useRef<HTMLElement>(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end start"] });
@@ -55,7 +57,13 @@ export const PageHero = ({ name, photo, alt = "", focus = "50% 50%", title, soft
       <div className={`phero__in ${card ? "phero__in--card" : ""}`}>
         <div className={`phero__text ${narrow ? "phero__text--narrow" : ""}`}>
           <motion.nav aria-label="Breadcrumb" className="phero__crumbs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-            <Link to="/">Home</Link>
+            <Link to={PATHS.home}>Home</Link>
+            {parent && (
+              <>
+                <Seed />
+                <Link to={parent.to}>{parent.label}</Link>
+              </>
+            )}
             <Seed />
             <span aria-current="page">{name}</span>
           </motion.nav>

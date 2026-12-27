@@ -8,6 +8,7 @@ import { delegateLinks, mainLinks } from "../data/siteLinks";
 import stage from "../assets/event/hero-stage.webp";
 import ssnLogo from "../assets/ssklogo.webp";
 import "../styles/siteFooter.css";
+import { PATHS } from "../data/paths";
 
 const Ask = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,7 +20,7 @@ const Ask = () => {
       <div className="ask__card">
         <Title text="Keep the seed" soft="moving" />
         <p>Have a question about the conference, or want to work with us on farmers' seed? Write or call.</p>
-        <Pill to="/contact">Talk to us</Pill>
+        <Pill to={PATHS.contact}>Talk to us</Pill>
       </div>
     </div>
   );
@@ -33,7 +34,7 @@ const Footer = () => {
     <MotionConfig reducedMotion="user">
       <footer className="ea foot">
         {/* Inner pages end with their own closing panel. */}
-        {pathname === "/" && <Ask />}
+        {pathname === PATHS.home && <Ask />}
         <div className="foot__box">
           <p className="foot__line" aria-label={line}>
             <span aria-hidden="true">
@@ -62,9 +63,11 @@ const Footer = () => {
               <h3>Contact</h3>
               <ul>
                 <li><a href={`mailto:${EMAIL}`}>info@eaindigenousseed<wbr />conference.org</a></li>
-                <li><a href={PHONE_HREF}>{PHONE}</a></li>
+                <li><a href={PHONE_HREF} target="_blank" rel="noopener noreferrer">
+                  {PHONE}
+                </a></li>
               </ul>
-              <a className="foot__host" href="https://seedsaverskenya.org">
+              <a className="foot__host" href="https://seedsaverskenya.org" target="_blank" rel="noopener noreferrer">
                 <img src={ssnLogo} alt="" width="52" height="52" loading="lazy" />
                 <span>Convened by Seed Savers Network</span>
               </a>
@@ -73,7 +76,7 @@ const Footer = () => {
           <div className="foot__base">
             <p>© {new Date().getFullYear()} Eastern Africa Indigenous Seed Conference</p>
             <p>First held 17–20 November 2026, Catholic University of Eastern Africa, Nairobi</p>
-            <p>Powered by <a href="https://njenga993.github.io/kspace/">KSPACE</a></p>
+            <p>Powered by <a href="https://njenga993.github.io/kspace/" target="_blank" rel="noopener noreferrer">KSPACE</a></p>
           </div>
         </div>
       </footer>

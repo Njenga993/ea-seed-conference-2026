@@ -1,7 +1,7 @@
 // pages/ExcursionPage.tsx
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import PhotoViewer from "../components/page/PhotoViewer";
 import { Drift, Pill, Rise, Title } from "../components/ui/Motion";
@@ -9,17 +9,10 @@ import { sites } from "../data/visits";
 import type { ExcursionSite } from "../data/visits";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/visits/tea2.webp";
+import { PATHS } from "../data/paths";
 
 // Google Form where delegates picked their preferred site.
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeBxVqkNIfnxttGbIt02zJI23qeRg3bfw2osxLy_exrOzMerw/viewform?usp=publish-editor";
-
-const pageData = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Field visits | EA-ISC 2026",
-  description: "The five field visits of the 1st Eastern Africa Indigenous Seed Conference 2026.",
-  url: "https://eaindigenousseedconference.org/excursion",
-};
 
 const Site = ({ site, flip, onOpen }: { site: ExcursionSite; flip: boolean; onOpen: (i: number) => void }) => {
   const [full, setFull] = useState(false);
@@ -28,7 +21,7 @@ const Site = ({ site, flip, onOpen }: { site: ExcursionSite; flip: boolean; onOp
   return (
     <section className={`site ${flip ? "site--flip" : ""}`} id={site.id}>
       <div className="site__open">
-        <Drift className={site.id === "site-4" ? "drift--top" : ""} src={site.photos[0].src} alt={site.photos[0].caption} />
+        <Drift className={site.id === "kalro-naivasha" ? "drift--top" : ""} src={site.photos[0].src} alt={site.photos[0].caption} />
         <div className="site__card">
           <p>{site.focus}</p>
           <Title text={site.name} />
@@ -85,13 +78,7 @@ const ExcursionPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="Field visits"
-        description="Five field visits of EA-ISC 2026: ICRAF and Karura Forest, Seed Savers Network, Comfort Worms and Insects, KALRO Naivasha, and tea and coffee farms in Kiambu."
-        keywords="field visits, excursions, Seed Savers Network, ICRAF, Karura Forest, KALRO Naivasha, Kiambu tea, vermicomposting"
-        path="/excursion"
-        data={pageData}
-      />
+      <SEO page="fieldVisits" />
       <Page>
         <PageHero
           name="Field visits"
@@ -104,7 +91,7 @@ const ExcursionPage = () => {
           tag="Five sites, five themes"
           lead={`Five sites ${EVENT_HELD ? "were" : "have been"} selected to show indigenous seeds, trees, insects and livestock at work: practical learning from the people and institutions leading the way.`}
         >
-          {EVENT_HELD ? <Pill href="#site-1">Visit all five</Pill> : <Pill href={FORM} blank>Pick your excursion</Pill>}
+          {EVENT_HELD ? <Pill href={`#${sites[0].id}`}>Visit all five</Pill> : <Pill href={FORM} blank>Pick your excursion</Pill>}
         </PageHero>
         <HeldNote>Buses left the venue, CUEA, at 8:30 AM. Here is what each site had to show.</HeldNote>
 
@@ -131,7 +118,7 @@ const ExcursionPage = () => {
           actions={
             <>
               {!EVENT_HELD && <Pill href={FORM} blank>Pick your excursion</Pill>}
-              <Pill tone={EVENT_HELD ? "gold" : "clear"} to="/contact">Contact the team</Pill>
+              <Pill tone={EVENT_HELD ? "gold" : "clear"} to={PATHS.contact}>Contact the team</Pill>
             </>
           }
         >

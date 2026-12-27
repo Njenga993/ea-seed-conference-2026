@@ -1,6 +1,7 @@
 import { Count, Drift, GrowingMark, Pill, Rise, ScrollText, Title } from "../ui/Motion";
 import custodian from "../../assets/event/seed-custodian.webp";
 import nuts from "../../assets/event/hero-hands.webp";
+import { PATHS } from "../../data/paths";
 
 const HomeStory = () => (
   <section className="story wrap">
@@ -8,7 +9,7 @@ const HomeStory = () => (
       <Title text="What happens if we can no longer" soft="grow our own food?" />
       <div>
         <ScrollText text="Across Eastern Africa, climate change, biodiversity loss and restrictive policies are putting pressure on the indigenous seeds, local livestock breeds and knowledge that have fed communities for generations." />
-        <Pill to="/about" tone="green">More about the conference</Pill>
+        <Pill to={PATHS.about} tone="green">More about the conference</Pill>
       </div>
     </div>
 

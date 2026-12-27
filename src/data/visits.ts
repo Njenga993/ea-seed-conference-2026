@@ -37,7 +37,7 @@ export interface ExcursionSite {
 
 export const sites: ExcursionSite[] = [
   {
-    id: "site-1",
+    id: "landscape-alliance",
     name: "Landscape Alliance",
     subtitle: "Field visit: ICRAF Campus and Karura Forest",
     focus: "Trees & agroforestry",
@@ -68,7 +68,7 @@ export const sites: ExcursionSite[] = [
     ],
   },
   {
-    id: "site-2",
+    id: "seed-savers-network",
     name: "Seed Savers Network",
     focus: "Seeds & food systems",
     travelTime: "",
@@ -93,7 +93,7 @@ export const sites: ExcursionSite[] = [
     ],
   },
   {
-    id: "site-3",
+    id: "comfort-worms-and-insects",
     name: "Comfort Worms and Insects",
     focus: "Agroecology enterprise: worm farming",
     travelTime: "",
@@ -111,7 +111,7 @@ export const sites: ExcursionSite[] = [
     ],
   },
   {
-    id: "site-4",
+    id: "kalro-naivasha",
     name: "KALRO Naivasha",
     subtitle: "Farmer learning visit: indigenous livestock breeds",
     focus: "Indigenous livestock",
@@ -131,7 +131,7 @@ export const sites: ExcursionSite[] = [
     ],
   },
   {
-    id: "site-5",
+    id: "kiambu-tea-and-coffee",
     name: "Tea and coffee farms, Kiambu",
     subtitle: "Two model farms in Kiambu County: exploring tea and coffee value chains",
     focus: "Tea and Coffee farming",

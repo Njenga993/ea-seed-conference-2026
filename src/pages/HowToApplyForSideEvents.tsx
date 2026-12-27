@@ -1,11 +1,12 @@
 // pages/HowToApplyForSideEvents.tsx
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Facts, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill, Rise } from "../components/ui/Motion";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/pages/dark-bowl.webp";
+import { PATHS } from "../data/paths";
 
 const EMAIL = "sideevents@eaindigenousseedconference.org";
 
@@ -91,16 +92,11 @@ const HowToApplyForSideEvents = () => {
 
   return (
     <>
-      <PageSeo
-        title="How to apply for side events"
-        description="The nine steps for organizations and individuals applying to host a side event at EA-ISC 2026, with logistics, criteria, payment and dates."
-        keywords="side event application, EA-ISC 2026, host a side event, seed conference"
-        path="/how-to-apply-for-side-events"
-        data={howTo}
-      />
+      <SEO page="sideEventsApply" parent="sideEvents" data={howTo} />
       <Page>
         <PageHero
-          name="How to apply for side events"
+          name="How to apply"
+          parent={{ to: PATHS.sideEvents, label: "Side events" }}
           photo={photo}
           alt="Dark seeds in a wide wooden bowl"
           focus="50% 60%"
@@ -209,7 +205,7 @@ const HowToApplyForSideEvents = () => {
           actions={
             <>
               <Pill href={`mailto:${EMAIL}`}>Email the side events team</Pill>
-              <Pill tone="clear" to="/call-for-sideevents">{EVENT_HELD ? "See the 2026 side events" : "Apply to host"}</Pill>
+              <Pill tone="clear" to={PATHS.sideEvents}>{EVENT_HELD ? "See the 2026 side events" : "Apply to host"}</Pill>
             </>
           }
         >

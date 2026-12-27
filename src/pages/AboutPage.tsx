@@ -1,7 +1,7 @@
 // pages/AboutPage.tsx
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Head, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Drift, Pill, Rise, ScrollText, Title } from "../components/ui/Motion";
 import { themes } from "../data/themes";
@@ -17,6 +17,7 @@ import t3 from "../assets/event/card-3.webp";
 import t4 from "../assets/event/card-4.webp";
 import t5 from "../assets/event/card-5.webp";
 import t6 from "../assets/event/card-6.webp";
+import { PATHS } from "../data/paths";
 
 const themePhotos = [t1, t2, t3, t4, t5, t6];
 
@@ -79,13 +80,7 @@ const AboutPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="About"
-        description="Why the 1st Eastern Africa Indigenous Seed Conference was called, its six themes, its story and the people it brings together."
-        keywords="about, Eastern Africa Indigenous Seed Conference, seed sovereignty, farmer-managed seed systems, conference themes"
-        path="/about"
-        data={conferenceEvent}
-      />
+      <SEO page="about" />
       <Page>
         <PageHero
           name="About"
@@ -98,7 +93,7 @@ const AboutPage = () => {
           tag="Nairobi, 17–20 November 2026"
           lead="A landmark gathering of farmers, policymakers, researchers and seed advocates from across Eastern Africa, called to champion seed sovereignty and strengthen farmer-managed seed systems."
         >
-          <Pill to="/livestream">Watch the sessions</Pill>
+          <Pill to={PATHS.programme}>Watch the sessions</Pill>
           <Pill tone="clear" href="#themes">See the six themes</Pill>
         </PageHero>
 
@@ -236,13 +231,13 @@ const AboutPage = () => {
           actions={
             EVENT_HELD ? (
               <>
-                <Pill to="/contact">Get in touch</Pill>
-                <Pill tone="clear" to="/livestream">Watch the 2026 sessions</Pill>
+                <Pill to={PATHS.contact}>Get in touch</Pill>
+                <Pill tone="clear" to={PATHS.programme}>Watch the 2026 sessions</Pill>
               </>
             ) : (
               <>
-                <Pill to="/registration-abstract">Register now</Pill>
-                <Pill tone="clear" to="/how-to-submit-abstract">Submit an abstract</Pill>
+                <Pill to={PATHS.registration}>Register now</Pill>
+                <Pill tone="clear" to={PATHS.abstracts}>Submit an abstract</Pill>
               </>
             )
           }

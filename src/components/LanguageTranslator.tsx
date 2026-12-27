@@ -53,8 +53,11 @@ function getActiveLanguage(): Language {
 
 export default function LanguageTranslator(): JSX.Element {
   const [open, setOpen] = useState<boolean>(false);
-  const [selected, setSelected] = useState<Language>(getActiveLanguage);
+  const [selected, setSelected] = useState<Language>(LANGUAGES[0]);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Read the saved choice once the page is running in the browser.
+  useEffect(() => setSelected(getActiveLanguage()), []);
 
   // Inject Google Translate script + aggressively hide its banner
   useEffect(() => {

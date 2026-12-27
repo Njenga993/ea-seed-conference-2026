@@ -1,5 +1,5 @@
 // pages/EbolaUpdate.tsx
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Head, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Count, Pill, Rise } from "../components/ui/Motion";
 
@@ -45,13 +45,7 @@ const pageData = {
 
 const EbolaUpdate = () => (
   <>
-    <PageSeo
-      title="Health update"
-      description={`Kenya's Ebola outbreak was declared over on ${UPDATED}, after 42 days without a new case. What happened, what it means, and how to reach help.`}
-      keywords="Ebola update Kenya, Ministry of Health, outbreak over, travel to Kenya"
-      path="/ebola-update"
-      data={pageData}
-    />
+    <SEO page="healthUpdate" data={pageData} />
     <Page>
       <PageHero
         name="Health update"

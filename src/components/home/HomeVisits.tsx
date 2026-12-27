@@ -8,6 +8,7 @@ import ssn from "../../assets/event/visit-ssn.webp";
 import kalro from "../../assets/event/visit-kalro.webp";
 import worms from "../../assets/event/visit-worms.webp";
 import tea from "../../assets/event/visit-tea.webp";
+import { PATHS } from "../../data/paths";
 
 const visits = [
   { place: "Seed Savers Network", about: "Seed saving and seed banking, a food forest, and vegetables dried to last.", photo: ssn, alt: "The earth-walled seed bank at Seed Savers Network", tone: "green" },
@@ -40,7 +41,7 @@ const HomeVisits = () => {
     <section className="visits wrap">
       <div className="head">
         <Title text="Then we went" soft="to the farms" />
-        <Pill to="/excursion" tone="green">See the field visits</Pill>
+        <Pill to={PATHS.fieldVisits} tone="green">See the field visits</Pill>
       </div>
       <ul ref={list}>
         {visits.map((v, i) => (

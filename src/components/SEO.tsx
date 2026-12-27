@@ -1,84 +1,56 @@
-// components/SEO.tsx
-import { Helmet } from 'react-helmet-async';
+// Title, description, share tags and structured data for one page.
+// React places the title, meta and link tags in the page head by itself.
+import { PAGES, SITE_NAME, SITE_URL } from "../data/seo";
+import type { PageInfo, PageKey } from "../data/seo";
 
-interface SEOProps {
-  title: string;
-  description: string;
-  keywords?: string;
-  image?: string;
-  url?: string;
-  type?: string;
-  publishedTime?: string;
-  modifiedTime?: string;
-  author?: string;
+interface Props {
+  page: PageKey;
+  parent?: PageKey; // the page above this one, for the breadcrumb
+  data?: object | object[]; // extra structured data
 }
 
-const SEO = ({ 
-  title, 
-  description, 
-  keywords = "indigenous seeds, seed sovereignty, Eastern Africa, conference 2026, farmer-managed seed systems, agricultural biodiversity, climate resilience",
-  image = "../assets/maize.webp",
-  url = "https://eaindigenousseedconference.org",
-  type = "website",
-  publishedTime,
-  modifiedTime,
-  author = "EA-ISC 2026"
-}: SEOProps) => {
-  
-  const siteTitle = "EA-ISC 2026";
-  const fullTitle = `${title} | ${siteTitle}`;
-  const siteUrl = "https://eaindigenousseedconference.org";
-  const fullUrl = `${siteUrl}${url}`;
-  const twitterHandle = "@EAISC2026";
+const SEO = ({ page, parent, data }: Props) => {
+  const info: PageInfo = PAGES[page];
+  const home = page === "home";
+  const title = home ? `${info.title} | Nairobi, Kenya` : `${info.title} | Indigenous Seed Conference 2026`;
+  const url = SITE_URL + info.path;
+  const image = `${SITE_URL}/share/${info.share}.jpg`;
+
+  const trail: PageInfo[] = [PAGES.home, ...(parent ? [PAGES[parent]] : []), info];
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, item: SITE_URL + p.path })),
+  };
+  const blocks = [...(home ? [] : [crumbs]), ...(data ? [data].flat() : [])];
 
   return (
-    <Helmet>
-      {/* Basic Meta Tags */}
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-      <meta name="author" content={author} />
-      <link rel="canonical" href={fullUrl} />
+    <>
+      <title>{title}</title>
+      <meta name="description" content={info.description} />
+      <meta name="robots" content={info.hidden ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+      {!info.hidden && <link rel="canonical" href={url} />}
 
-      {/* Open Graph / Facebook */}
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={fullUrl} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={`${siteUrl}${image}`} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="en_GB" />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={info.description} />
+      <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:site_name" content={siteTitle} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:image:alt" content={`${info.title}, ${SITE_NAME}`} />
 
-      {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content={twitterHandle} />
-      <meta name="twitter:creator" content={twitterHandle} />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={`${siteUrl}${image}`} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={info.description} />
+      <meta name="twitter:image" content={image} />
 
-      {/* Article Specific (if type is article) */}
-      {type === "article" && publishedTime && (
-        <meta property="article:published_time" content={publishedTime} />
-      )}
-      {type === "article" && modifiedTime && (
-        <meta property="article:modified_time" content={modifiedTime} />
-      )}
-
-      {/* Additional SEO */}
-      <meta name="robots" content="index, follow" />
-      <meta name="googlebot" content="index, follow" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-      <meta name="language" content="English" />
-      <meta name="revisit-after" content="7 days" />
-      
-      {/* Favicon */}
-      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    </Helmet>
+      {blocks.map((b, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(b).replace(/</g, "\\u003c") }} />
+      ))}
+    </>
   );
 };
 

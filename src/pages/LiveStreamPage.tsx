@@ -2,7 +2,7 @@
 // The programme. Choose a session and its hall's recording plays in the room at the top.
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Page, PageHero } from "../components/page/PageParts";
 import { Pill } from "../components/ui/Motion";
 import { days, HALLS } from "../data/programme";
@@ -11,18 +11,32 @@ import listening from "../assets/pages/listening.webp";
 import poster1 from "../assets/event/auditorium.webp";
 import poster2 from "../assets/event/woven-hats.webp";
 import poster3 from "../assets/event/hero-dancing.webp";
+import { PATHS } from "../data/paths";
 
 const posters = [poster1, poster2, poster3];
 const videoId = (url: string) => url.match(/live\/([\w-]+)/)?.[1] ?? "";
 
 type Filter = "all" | Hall | "none";
 
+// One recording per hall per day, described for video search.
+const recordings = days.flatMap((d) => {
+  const seen = new Map<string, Session>();
+  d.slots.forEach((slot) => slot.sessions.forEach((s) => s.url && s.hall && !seen.has(s.url) && seen.set(s.url, s)));
+  return [...seen.values()].map((s) => ({
+    "@type": "VideoObject",
+    name: `${d.tab}, ${s.hall}: Eastern Africa Indigenous Seed Conference 2026`,
+    description: `Recording from ${s.hall === "Auditorium" ? "the auditorium" : `${s.hall} hall`} on ${d.date}. ${d.theme}`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${videoId(s.url)}/hqdefault.jpg`,
+    uploadDate: d.slots[0].start,
+    embedUrl: `https://www.youtube.com/embed/${videoId(s.url)}`,
+  }));
+});
+
 const pageData = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Programme and recordings | EA-ISC 2026",
-  description: "Every breakout session and side event of the 1st Eastern Africa Indigenous Seed Conference, by day, time and hall, with its YouTube recording.",
-  url: "https://eaindigenousseedconference.org/livestream",
+  "@type": "ItemList",
+  name: "Recordings of the Eastern Africa Indigenous Seed Conference 2026",
+  itemListElement: recordings.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
 };
 
 const LiveStreamPage = () => {
@@ -49,13 +63,7 @@ const LiveStreamPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="Programme"
-        description="Watch the recordings of EA-ISC 2026. Every breakout session and side event by day, time and hall."
-        keywords="programme, recordings, EA-ISC 2026, indigenous seed conference, YouTube, sessions, side events"
-        path="/livestream"
-        data={pageData}
-      />
+      <SEO page="programme" data={pageData} />
       <Page>
         <PageHero
           name="Programme"
@@ -174,8 +182,8 @@ const LiveStreamPage = () => {
           soft="one voice?"
           actions={
             <>
-              <Pill to="/contact">Ask the team</Pill>
-              <Pill tone="clear" to="/call-for-sideevents">Read about the side events</Pill>
+              <Pill to={PATHS.contact}>Ask the team</Pill>
+              <Pill tone="clear" to={PATHS.sideEvents}>Read about the side events</Pill>
             </>
           }
         >

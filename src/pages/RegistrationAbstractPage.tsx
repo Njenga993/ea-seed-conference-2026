@@ -1,9 +1,12 @@
 // pages/RegistrationAbstractPage.tsx
-import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import SEO from "../components/SEO";
+import { conferenceEvent } from "../data/structured";
 import { Closing, Facts, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill, Rise } from "../components/ui/Motion";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/event/auditorium.webp";
+import { PATHS } from "../data/paths";
+import { SITE_URL } from "../data/seo";
 
 const EMAIL = "registration@eaindigenousseedconference.org";
 
@@ -21,19 +24,13 @@ const data = {
     price: String(f.price),
     priceCurrency: "USD",
     availability: EVENT_HELD ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-    url: "https://eaindigenousseedconference.org/registration-abstract",
+    url: SITE_URL + PATHS.registration,
   })),
 };
 
 const RegistrationPage = () => (
   <>
-    <PageSeo
-      title="Registration"
-      description="Registration options for the 1st Eastern Africa Indigenous Seed Conference 2026: delegates, farmers and virtual participants, with optional field excursion and gala dinner."
-      keywords="registration, conference fees, delegates, farmers, virtual participation, EA-ISC 2026"
-      path="/registration-abstract"
-      data={data}
-    />
+    <SEO page="registration" data={data} />
     <Page>
       <PageHero
         name="Registration"
@@ -49,7 +46,7 @@ const RegistrationPage = () => (
             : "Secure your place at the region's premier gathering on seed sovereignty and farmer-managed seed systems."
         }
       >
-        {EVENT_HELD ? <Pill to="/livestream">Watch the sessions</Pill> : <Pill to="/register">Register now</Pill>}
+        {EVENT_HELD ? <Pill to={PATHS.programme}>Watch the sessions</Pill> : <Pill to={PATHS.registrationForm}>Register now</Pill>}
       </PageHero>
       <HeldNote>Registration is closed. The options below are those of the 2026 edition.</HeldNote>
 
@@ -63,7 +60,7 @@ const RegistrationPage = () => (
               <h3>{f.name}</h3>
               <strong><small>USD</small> {f.price}</strong>
               <Ticks items={f.items} />
-              {!EVENT_HELD && <Pill tone={f.tone === "green" ? "gold" : "green"} to="/register">Register</Pill>}
+              {!EVENT_HELD && <Pill tone={f.tone === "green" ? "gold" : "green"} to={PATHS.registrationForm}>Register</Pill>}
             </Rise>
           ))}
         </div>
@@ -85,7 +82,7 @@ const RegistrationPage = () => (
         actions={
           <>
             <Pill href={`mailto:${EMAIL}`}>Email the registration team</Pill>
-            <Pill tone="clear" to="/faqs">Read the FAQs</Pill>
+            <Pill tone="clear" to={PATHS.faqs}>Read the FAQs</Pill>
           </>
         }
       >

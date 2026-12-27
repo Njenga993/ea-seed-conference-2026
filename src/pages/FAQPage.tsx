@@ -1,7 +1,7 @@
 // pages/FAQPage.tsx
 import { useState } from "react";
 import { motion } from "framer-motion";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Fold, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill } from "../components/ui/Motion";
 import { categories, faqs } from "../data/faqs";
@@ -9,6 +9,7 @@ import type { Faq } from "../data/faqs";
 import { EMAIL } from "../data/contact";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/event/hero-seeds-in-palm.webp";
+import { PATHS } from "../data/paths";
 
 const faqData = {
   "@context": "https://schema.org",
@@ -49,13 +50,7 @@ const FAQPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="Frequently asked questions"
-        description="Answers about registration, fees, farmers' participation, abstracts, side events, virtual participation and exhibiting at EA-ISC 2026."
-        keywords="FAQ, EA-ISC 2026, registration fees, abstracts, side events, exhibition, virtual participation"
-        path="/faqs"
-        data={faqData}
-      />
+      <SEO page="faqs" data={faqData} />
       <Page>
         <PageHero
           name="FAQs"
@@ -130,7 +125,7 @@ const FAQPage = () => {
           actions={
             <>
               <Pill href={`mailto:${EMAIL}`}>Email the conference team</Pill>
-              {!EVENT_HELD && <Pill tone="clear" to="/registration-abstract">Register now</Pill>}
+              {!EVENT_HELD && <Pill tone="clear" to={PATHS.registration}>Register now</Pill>}
             </>
           }
         >

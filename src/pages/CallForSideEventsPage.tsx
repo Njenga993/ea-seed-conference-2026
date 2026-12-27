@@ -1,12 +1,14 @@
 // pages/CallForSideEventsPage.tsx
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Facts, Head, HeldNote, Numbers, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill, Rise, ScrollText } from "../components/ui/Motion";
 import { confirmedSideEvents } from "../data/sideEvents";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/pages/tasting.webp";
+import { PATHS } from "../data/paths";
 
 const APPLY = "https://docs.google.com/forms/d/e/1FAIpQLSdUDLfN291bFxb4ybfMqzb1Lqvz0ywEpvO43rPr8ZbVGdHqiA/viewform";
 const DELEGATES = "https://docs.google.com/forms/d/e/1FAIpQLScXE_pElTxbyW1ldeVHAetgplwecHxrdHHCSYzY3P_-Onrn4A/viewform";
@@ -63,13 +65,7 @@ const CallForSideEventsPage = () => {
 
   return (
     <>
-      <PageSeo
-        title="Side events"
-        description="The side events of the 1st Eastern Africa Indigenous Seed Conference: who organised them, what they were about, and what hosting one included."
-        keywords="side events, EA-ISC 2026, seed sovereignty, farmer-managed seed systems, Nairobi"
-        path="/call-for-sideevents"
-        data={conferenceEvent}
-      />
+      <SEO page="sideEvents" />
       <Page>
         <PageHero
           name="Side events"
@@ -93,7 +89,7 @@ const CallForSideEventsPage = () => {
           }
         >
           <Pill href="#events">See the side events</Pill>
-          {EVENT_HELD ? <Pill tone="clear" to="/livestream">Watch the recordings</Pill> : <Pill tone="clear" href="#package">Host one</Pill>}
+          {EVENT_HELD ? <Pill tone="clear" to={PATHS.programme}>Watch the recordings</Pill> : <Pill tone="clear" href="#package">Host one</Pill>}
         </PageHero>
         <HeldNote />
 
@@ -125,6 +121,7 @@ const CallForSideEventsPage = () => {
                 Eastern Africa Indigenous Seed Conference, from 17th to 20th November 2026 at the Catholic University of Eastern Africa, Nairobi, Kenya.
               </p>
               <p>With a 50-seat room, professional AV, and live streaming support, a session can reach both the conference floor and a global audience simultaneously.</p>
+              <p><Link to={PATHS.sideEventsApply}>How to apply, step by step</Link></p>
             </Rise>
           </div>
           <Numbers
@@ -143,7 +140,7 @@ const CallForSideEventsPage = () => {
               <p>Side event fee</p>
               <strong><small>USD</small> 10,000</strong>
               <p>Per organiser, one side event slot. A free exhibition booth is included for all 4 conference days, a USD 500 value at no extra cost.</p>
-              {EVENT_HELD ? <Pill tone="green" to="/contact">Ask about the next one</Pill> : <Pill tone="green" href={APPLY} blank>Apply to host</Pill>}
+              {EVENT_HELD ? <Pill tone="green" to={PATHS.contact}>Ask about the next one</Pill> : <Pill tone="green" href={APPLY} blank>Apply to host</Pill>}
             </div>
             <div className="price__list">
               <h2>What was in the package</h2>
@@ -202,7 +199,7 @@ const CallForSideEventsPage = () => {
           soft="a conversation?"
           actions={
             <>
-              {EVENT_HELD ? <Pill to="/contact">Ask about the next one</Pill> : <Pill href={APPLY} blank>Open the application form</Pill>}
+              {EVENT_HELD ? <Pill to={PATHS.contact}>Ask about the next one</Pill> : <Pill href={APPLY} blank>Open the application form</Pill>}
               <Pill tone="clear" href={`mailto:${EMAIL}`}>Email the side events team</Pill>
             </>
           }

@@ -1,18 +1,20 @@
 // pages/RegistrationSuccess.tsx
 import { useLocation } from "react-router-dom";
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Facts, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill } from "../components/ui/Motion";
 import photo from "../assets/event/hero-hands.webp";
+import { PATHS } from "../data/paths";
 
 const RegistrationSuccess = () => {
   const { name, email, total } = (useLocation().state ?? {}) as { name?: string; email?: string; total?: string };
   return (
     <>
-      <PageSeo title="Registration received" description="Thank you for registering for the Eastern Africa Indigenous Seed Conference 2026." path="/registration-success" />
+      <SEO page="registrationDone" parent="registration" />
       <Page>
         <PageHero
           name="Registration received"
+          parent={{ to: PATHS.registration, label: "Registration" }}
           tall
           photo={photo}
           alt="Two hands sorting groundnuts in a basket"
@@ -29,8 +31,8 @@ const RegistrationSuccess = () => {
             </>
           }
         >
-          <Pill to="/">Return to the homepage</Pill>
-          <Pill tone="clear" to="/accommodation">Find a place to stay</Pill>
+          <Pill to={PATHS.home}>Return to the homepage</Pill>
+          <Pill tone="clear" to={PATHS.accommodation}>Find a place to stay</Pill>
         </PageHero>
       </Page>
     </>

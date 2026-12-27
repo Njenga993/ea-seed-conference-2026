@@ -3,12 +3,13 @@ import { useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import PageSeo from "./page/PageSeo";
+import SEO from "./SEO";
 import { Facts, HeldNote, Page, PageHero, Seed } from "./page/PageParts";
 import { Pill } from "./ui/Motion";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/pages/kunde.webp";
 import "../styles/contactUs.css";
+import { PATHS } from "../data/paths";
 
 // EmailJS Configuration - TWO SEPARATE ACCOUNTS
 
@@ -253,7 +254,7 @@ const RegistrationForm = () => {
       );
 
       setTimeout(() => {
-        navigate("/registration-success", {
+        navigate(PATHS.registrationDone, {
           state: {
             name: formData.fullName,
             email: formData.email,
@@ -302,10 +303,11 @@ const RegistrationForm = () => {
 
   return (
     <>
-      <PageSeo title="Register" description="Register for the Eastern Africa Indigenous Seed Conference 2026 as a delegate, farmer or virtual participant." path="/register" />
+      <SEO page="registrationForm" parent="registration" />
       <Page>
         <PageHero
           name="Register"
+          parent={{ to: PATHS.registration, label: "Registration" }}
           photo={photo}
           alt="White kunde seeds in a clay bowl, labelled by hand"
           focus="50% 60%"
@@ -313,15 +315,15 @@ const RegistrationForm = () => {
           soft="your seat"
           lead={EVENT_HELD ? "Registration for the 2026 conference is closed." : "Three short steps to join the Eastern Africa Indigenous Seed Conference 2026."}
         >
-          {EVENT_HELD && <Pill to="/contact">Ask about the next one</Pill>}
+          {EVENT_HELD && <Pill to={PATHS.contact}>Ask about the next one</Pill>}
         </PageHero>
         <HeldNote>You can still watch every session, or ask the team to tell you when the next edition opens.</HeldNote>
 
         {EVENT_HELD ? (
           <section className="wrap sec sec--last">
             <div className="actions">
-              <Pill tone="green" to="/livestream">Watch the sessions</Pill>
-              <Pill to="/registration-abstract">See the 2026 options</Pill>
+              <Pill tone="green" to={PATHS.programme}>Watch the sessions</Pill>
+              <Pill to={PATHS.registration}>See the 2026 options</Pill>
             </div>
           </section>
         ) : (

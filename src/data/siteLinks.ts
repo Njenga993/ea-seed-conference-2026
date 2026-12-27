@@ -1,25 +1,27 @@
-// Every route in the site, in one place. Used by the navbar and the footer.
+// The menu, used by the navbar and the footer. Addresses come from paths.ts.
+import { PATHS } from "./paths";
+
 export interface SiteLink {
   to: string;
   label: string;
 }
 
 export const mainLinks: SiteLink[] = [
-  { to: "/about", label: "About" },
-  { to: "/livestream", label: "Programme" },
-  { to: "/call-for-sideevents", label: "Side events" },
-  { to: "/excursion", label: "Field visits" },
-  { to: "/faqs", label: "FAQs" },
-  { to: "/contact", label: "Contact" },
+  { to: PATHS.about, label: "About" },
+  { to: PATHS.programme, label: "Programme" },
+  { to: PATHS.sideEvents, label: "Side events" },
+  { to: PATHS.fieldVisits, label: "Field visits" },
+  { to: PATHS.faqs, label: "FAQs" },
+  { to: PATHS.contact, label: "Contact" },
 ];
 
 // Pages written for delegates before the event. Kept as the 2026 record.
 export const delegateLinks: SiteLink[] = [
-  { to: "/registration-abstract", label: "Registration" },
-  { to: "/how-to-submit-abstract", label: "Abstracts" },
-  { to: "/call-for-exhibitors", label: "Exhibitors" },
-  { to: "/sponsorship", label: "Sponsorship" },
-  { to: "/accommodation", label: "Accommodation" },
-  { to: "/logistics", label: "Logistics" },
-  { to: "/ebola-update", label: "Health update" },
+  { to: PATHS.registration, label: "Registration" },
+  { to: PATHS.abstracts, label: "Abstracts" },
+  { to: PATHS.exhibitors, label: "Exhibitors" },
+  { to: PATHS.sponsorship, label: "Sponsorship" },
+  { to: PATHS.accommodation, label: "Accommodation" },
+  { to: PATHS.logistics, label: "Logistics" },
+  { to: PATHS.healthUpdate, label: "Health update" },
 ];

@@ -1,9 +1,10 @@
 // pages/HowToSubmitAbstractPage.tsx
-import PageSeo from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill, Rise } from "../components/ui/Motion";
 import { EVENT_HELD } from "../data/edition";
 import photo from "../assets/pages/seed-boxes.webp";
+import { PATHS } from "../data/paths";
 
 const FARMER_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc33-NGOCKxuN1AOT99gOs4wfsy3EKLuIP8TINPM7r-ZMorHg/viewform";
 const ACADEMIA_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdurrPpJVew14dZJNb23D90XSA5r_BzJiU3PUmT8kAx848aqQ/viewform?usp=publish-editor";
@@ -32,23 +33,9 @@ const themes = [
   { title: "Policy Solutions for Seed Sovereignty", text: "Farmers' rights, policy frameworks, and regional advocacy" },
 ];
 
-const howTo = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "How to submit an abstract for the 1st Eastern Africa Indigenous Seed Conference 2026",
-  description: "What an EA-ISC 2026 abstract needed: structure, word count, selection criteria and themes.",
-  totalTime: "PT20M",
-};
-
 const HowToSubmitAbstractPage = () => (
   <>
-    <PageSeo
-      title="Abstracts"
-      description="Abstract submission for EA-ISC 2026: the two submission paths, structure, word count, selection criteria and conference themes."
-      keywords="abstracts, call for papers, indigenous seeds research, seed sovereignty, EA-ISC 2026"
-      path="/how-to-submit-abstract"
-      data={howTo}
-    />
+    <SEO page="abstracts" />
     <Page>
       <PageHero
         name="Abstracts"
@@ -117,7 +104,7 @@ const HowToSubmitAbstractPage = () => (
         actions={
           <>
             <Pill href={`mailto:${EMAIL}`}>Email the abstracts team</Pill>
-            {EVENT_HELD && <Pill tone="clear" to="/livestream">Watch the presentations</Pill>}
+            {EVENT_HELD && <Pill tone="clear" to={PATHS.programme}>Watch the presentations</Pill>}
           </>
         }
       >

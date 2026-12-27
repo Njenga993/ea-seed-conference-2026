@@ -1,7 +1,7 @@
 // pages/Sponsorship.tsx
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import PageSeo, { conferenceEvent } from "../components/page/PageSeo";
+import SEO from "../components/SEO";
 import { Closing, Head, HeldNote, Page, PageHero, Ticks } from "../components/page/PageParts";
 import { Pill, Rise } from "../components/ui/Motion";
 import { PHONE, PHONE_HREF } from "../data/contact";
@@ -280,13 +280,7 @@ const Sponsorship = () => {
 
   return (
     <>
-      <PageSeo
-        title="Sponsorship"
-        description="Sponsorship packages of EA-ISC 2026 from Bronze to Platinum, compared side by side, with additional opportunities for partners."
-        keywords="sponsorship, partners, EA-ISC 2026, seed sovereignty, conference sponsor, Nairobi"
-        path="/sponsorship"
-        data={conferenceEvent}
-      />
+      <SEO page="sponsorship" />
       <Page>
         <PageHero
           name="Sponsorship"

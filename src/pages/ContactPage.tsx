@@ -1,7 +1,6 @@
 // pages/ContactPage.tsx
 import { useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import ContactForm from "../components/ContactForm";
@@ -10,6 +9,7 @@ import { ADDRESS, EMAIL, PHONE, PHONE_HREF, WHATSAPP } from "../data/contact";
 import photo from "../assets/event/hero-singing.webp";
 import hats from "../assets/event/delegates-hats-wide.webp";
 import "../styles/contactUs.css";
+import { PATHS } from "../data/paths";
 
 const MAP_EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6953909604836!2d36.26753727409346!3d-0.44976953528212466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1829a149b3e5b3e5%3A0xcde1f0a37810fe6e!2sSeed%20Savers%20Network%20Training%20and%20Stay!5e0!3m2!1sen!2ske!4v1776746605095!5m2!1sen!2ske";
@@ -50,16 +50,7 @@ const ContactPage = () => {
 
   return (
     <>
-      <SEO
-        title="Contact"
-        description="Email, call or visit the team behind the Eastern Africa Indigenous Seed Conference, convened by Seed Savers Network in Kenya."
-        keywords="contact, Eastern Africa Indigenous Seed Conference, Seed Savers Network, EA-ISC"
-        image="/home-og-image.jpg"
-        url="/contact"
-      />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(contactData)}</script>
-      </Helmet>
+      <SEO page="contact" data={contactData} />
 
       <main className="ea contact">
         <MotionConfig reducedMotion="user">
@@ -109,8 +100,8 @@ const ContactPage = () => {
               <Rise className="way way--mist" delay={0.08}>
                 <h3>Quick answers</h3>
                 <p>
-                  Every recording is on the <Link to="/livestream">programme page</Link>.
-                  Common questions are answered in the <Link to="/faqs">FAQs</Link>.
+                  Every recording is on the <Link to={PATHS.programme}>programme page</Link>.
+                  Common questions are answered in the <Link to={PATHS.faqs}>FAQs</Link>.
                 </p>
               </Rise>
             </div>
